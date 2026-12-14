@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Bài 1 (Lớp 10): Vai trò kiểm soát của con người và rủi ro của sản phẩm AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Semantic */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+      --footer-bright: #5ef2d6;
+
+      /* Fonts (Vietnamese full glyph coverage) */
+      --font-headline: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+      --font-label: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --hero-glow: radial-gradient(ellipse 80% 55% at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%);
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.03em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.22;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Top navigation jump bar (scrolls normally, never sticky) */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero section */
+    .hero {
+      background: var(--hero-glow), var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .chip-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Section & Panels */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .section-head.sage {
+      border-left-color: var(--tertiary);
+    }
+    .section-head.amber {
+      border-left-color: var(--data-3);
+    }
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+      border-color: var(--primary);
+    }
+    .btn-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 40%, transparent);
+    }
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* 3D Interactive Stage */
+    .stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .three-wrapper {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+    #three-canvas-container {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 400px;
+      width: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #three-canvas-container:active {
+      cursor: grabbing;
+    }
+    #three-labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .node-float-label {
+      position: absolute;
+      transform: translate(-50%, -125%);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      border: var(--hairline);
+      color: var(--on-surface);
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .node-float-label.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      transform: translate(-50%, -135%) scale(1.06);
+    }
+    .node-float-label.is-tiet2.is-selected {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+    }
+    .stage-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 3D Inspector + Stepper */
+    .inspector-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .step-selector-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .step-pill.active-t1 {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .step-pill.active-t2 {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .inspector-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-list li {
+      color: var(--on-surface);
+    }
+
+    /* Fallback 3D perspective deck if WebGL unavailable */
+    .fallback-3d-deck {
+      display: none;
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      perspective: 900px;
+    }
+    .fallback-3d-deck.visible {
+      display: grid;
+    }
+    .fallback-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      transform: rotateX(4deg);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .fallback-card:hover {
+      transform: rotateX(0deg) translateY(-2px);
+    }
+
+    /* Interactive Lesson Labs */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lab-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: 2.25rem;
+    }
+    .textarea-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+
+    /* Progress / Distribution Bars */
+    .dist-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .dist-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.sage { background: var(--tertiary); }
+    .bar-fill.amber { background: var(--data-3); }
+    .bar-fill.coral { background: var(--data-4); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Sorter rows */
+    .sorter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .sorter-row.is-correct {
+      border-color: var(--tertiary);
+      background: color-mix(in srgb, var(--tertiary) 7%, var(--background));
+    }
+    .sorter-row.is-wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 7%, var(--background));
+    }
+
+    /* YouTube simulation feed */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .yt-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: space-between;
+    }
+    .yt-item.is-spicy {
+      border-color: color-mix(in srgb, var(--data-4) 45%, transparent);
+    }
+
+    /* Status feedback banner */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-box.good {
+      border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+      background: var(--sage-tint);
+    }
+    .feedback-box.warn {
+      border-color: color-mix(in srgb, var(--data-3) 55%, transparent);
+      background: var(--amber-tint);
+    }
+    .feedback-box.bad {
+      border-color: color-mix(in srgb, var(--error) 55%, transparent);
+      background: var(--error-tint);
+    }
+
+    /* Quiz Section */
+    .quiz-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card.q-right {
+      border-color: color-mix(in srgb, var(--tertiary) 60%, transparent);
+    }
+    .q-card.q-wrong {
+      border-color: color-mix(in srgb, var(--error) 60%, transparent);
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .opt-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .opt-btn.correct-reveal {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .opt-btn.wrong-reveal {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .opt-btn.correct-reveal .opt-key { color: var(--tertiary); }
+    .opt-btn.wrong-reveal .opt-key { color: var(--error); }
+
+    /* Control Card 5 boxes */
+    .control-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details */
+    details.inline-detail {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.inline-detail summary::-webkit-details-marker { display: none; }
+    details.inline-detail[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+    }
+    .footer-school-credit {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--footer-bright);
+      letter-spacing: 0.01em;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .stage-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .three-wrapper {
+        min-height: 380px;
+      }
+      #three-canvas-container {
+        min-height: 330px;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero, .panel, .inspector-panel, .lab-card, .q-card {
+        padding: var(--space-md);
+      }
+      .step-selector-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sorter-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .three-wrapper {
+        min-height: 340px;
+      }
+      #three-canvas-container {
+        min-height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="top-nav" aria-label="Điều hướng nhanh bài học">
+      <div>
+        <span class="data-label">Giáo dục AI Lớp 10 · Chủ đề A (A1 &amp; A2)</span>
+      </div>
+      <nav class="nav-links" aria-label="Các phần chính">
+        <a class="nav-link" href="#tong-quan">Tổng quan YCCĐ</a>
+        <a class="nav-link" href="#so-do-3d">Sơ đồ 3D 90 phút</a>
+        <a class="nav-link" href="#tiet-1">Tiết 1 (HĐ 1 – 2.2)</a>
+        <a class="nav-link" href="#tiet-2">Tiết 2 (HĐ 2.3 – 4)</a>
+        <a class="nav-link" href="#trac-nghiem">20 Câu Trắc nghiệm</a>
+      </nav>
+    </header>
+
+    <!-- HERO & LESSON OVERVIEW -->
+    <section class="hero" id="tong-quan" aria-labelledby="hero-title">
+      <div class="hero-meta-row">
+        <span class="chip chip-cyan">Bài 1 · Lớp 10</span>
+        <span class="chip chip-sage">Thời lượng: 02 tiết (90 phút)</span>
+        <span class="chip chip-amber">Chuẩn QĐ 2422/QĐ-BGDĐT</span>
+      </div>
+      <h1 id="hero-title">Vai trò kiểm soát của con người và rủi ro của sản phẩm AI</h1>
+      <p class="muted">
+        Hệ thống AI không tự quyết định mọi thứ và cũng không tự chịu trách nhiệm. Bài học giúp học sinh nhận diện ba vai trò giữ tay lái của con người (Sử dụng, Vận hành, Tuỳ chỉnh), phân tích rủi ro đối với cá nhân và xã hội, và lí giải vì sao quyền kiểm soát của con người là điều kiện bảo vệ An toàn, Công bằng và Quyền lợi con người.
+      </p>
+
+      <div class="hero-metrics" aria-label="Thông số trọng tâm bài học">
+        <div class="metric-tile">
+          <span class="data-label">Mạch năng lực NLa</span>
+          <span class="metric-value">3 YCCĐ</span>
+          <span class="metric-delta">10.A1.1 · 10.A1.2 · 10.A2.1</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Cấu trúc giảng dạy</span>
+          <span class="metric-value">2 Tiết · 6 HĐ</span>
+          <span class="metric-delta">45 phút Tiết 1 + 45 phút Tiết 2</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Ba vai trò con người</span>
+          <span class="metric-value">3 Vai</span>
+          <span class="metric-delta">Sử dụng · Vận hành · Tuỳ chỉnh (2 tầng)</span>
+        </div>
+        <div class="metric-tile">
+          <span class="data-label">Minh chứng cá nhân</span>
+          <span class="metric-value">Thẻ 5 ô</span>
+          <span class="metric-delta">Phiếu 10.1.1 + 20 câu kiểm tra</span>
+        </div>
+      </div>
+
+      <!-- 3 YCCĐ Cards -->
+      <div class="card-grid" aria-label="Yêu cầu cần đạt theo Quyết định 2422/QĐ-BGDĐT">
+        <article class="well">
+          <div class="hero-meta-row">
+            <span class="chip chip-cyan">10.A1.1</span>
+            <span class="data-label">HĐ 2.1, HĐ 2.3</span>
+          </div>
+          <h3 style="margin-top: var(--space-sm);">Ba vai trò của con người</h3>
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Thực hành xác định việc con người làm trong <strong>Sử dụng</strong>, <strong>Vận hành</strong> và <strong>Tuỳ chỉnh</strong> (tầng người dùng và tầng nhà vận hành) đối với một hệ thống AI cụ thể. Minh chứng: Dòng "Việc của em" &amp; Ô 1–2 Thẻ kiểm soát.
+          </p>
+        </article>
+
+        <article class="well">
+          <div class="hero-meta-row">
+            <span class="chip chip-sage">10.A1.2</span>
+            <span class="data-label">HĐ 2.2, HĐ 3</span>
+          </div>
+          <h3 style="margin-top: var(--space-sm);">Vì sao con người cần kiểm soát AI</h3>
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Giải thích tầm quan trọng của kiểm soát con người gắn với ba giá trị: <strong>An toàn</strong>, <strong>Công bằng</strong> và <strong>Quyền lợi con người</strong>. AI tối ưu mục tiêu đặt sẵn và không tự nhận biết điều sai hại ngoài tiêu chí con người đặt. Minh chứng: Ô 4 Thẻ kiểm soát.
+          </p>
+        </article>
+
+        <article class="well">
+          <div class="hero-meta-row">
+            <span class="chip chip-coral">10.A2.1</span>
+            <span class="data-label">HĐ 2.3</span>
+          </div>
+          <h3 style="margin-top: var(--space-sm);">Rủi ro đối với con người &amp; xã hội</h3>
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Nêu được rủi ro cho <strong>cá nhân / nhóm người</strong> và rủi ro lan rộng cho <strong>xã hội</strong> mà sản phẩm AI có thể đem lại, gắn với tính năng cụ thể và điểm con người có thể can thiệp. Minh chứng: Ô 3 Thẻ kiểm soát.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3D INTERACTIVE LESSON PROGRESSION -->
+    <section class="section-block" id="so-do-3d" aria-labelledby="title-3d">
+      <div class="section-head">
+        <span class="data-label">Mô hình không gian WebGL tương tác trực tiếp</span>
+        <h2 id="title-3d">Sơ đồ 3D Tiến trình dạy học 2 Tiết (90 phút)</h2>
+        <p class="muted">
+          Kéo chuột hoặc chạm để xoay quỹ đạo 3D, cuộn để thu phóng, hoặc bấm trực tiếp vào từng trạm hoạt động từ Tiết 1 (màu lam ngọc) sang Tiết 2 (màu xanh bắc cực) để xem thiết kế sư phạm chi tiết.
+        </p>
+      </div>
+
+      <div class="stage-layout">
+        <div class="three-wrapper">
+          <div id="three-canvas-container" role="region" aria-label="Sơ đồ 3D 6 hoạt động dạy học Bài 1">
+            <div id="three-labels-layer"></div>
+          </div>
+          <div id="fallback-3d-deck" class="fallback-3d-deck" aria-label="Chế độ xem dự phòng tiến trình"></div>
+          <div class="stage-toolbar">
+            <div class="btn-row">
+              <button type="button" class="btn" onclick="setCameraPreset('overview')">Toàn cảnh 90'</button>
+              <button type="button" class="btn" onclick="setCameraPreset('tiet1')">Tiết 1 (45')</button>
+              <button type="button" class="btn" onclick="setCameraPreset('tiet2')">Tiết 2 (45')</button>
+              <button type="button" class="btn" id="btn-auto-orbit" onclick="toggleAutoOrbit()">Xoay nhẹ: Bật</button>
+            </div>
+            <span class="stage-hint">Kéo để xoay · Bấm nút trên sơ đồ để chọn hoạt động</span>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" aria-live="polite" aria-label="Chi tiết hoạt động đang chọn">
+          <div class="step-selector-strip" role="tablist" aria-label="Chọn nhanh 6 hoạt động">
+            <button type="button" class="step-pill active-t1" data-step="0" onclick="selectActivity(0)">HĐ 1<br>5'</button>
+            <button type="button" class="step-pill" data-step="1" onclick="selectActivity(1)">HĐ 2.1<br>21'</button>
+            <button type="button" class="step-pill" data-step="2" onclick="selectActivity(2)">HĐ 2.2<br>19'</button>
+            <button type="button" class="step-pill" data-step="3" onclick="selectActivity(3)">HĐ 2.3<br>17'</button>
+            <button type="button" class="step-pill" data-step="4" onclick="selectActivity(4)">HĐ 3<br>12'</button>
+            <button type="button" class="step-pill" data-step="5" onclick="selectActivity(5)">HĐ 4<br>16'</button>
+          </div>
+
+          <div id="inspector-content" style="display: grid; gap: var(--space-sm);"></div>
+
+          <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-xs);">
+            <button type="button" class="btn" id="btn-prev-act" onclick="stepActivity(-1)">← Hoạt động trước</button>
+            <button type="button" class="btn btn-primary" id="btn-next-act" onclick="stepActivity(1)">Hoạt động tiếp →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TIẾT 1 INTERACTIVE LABS -->
+    <section class="section-block" id="tiet-1" aria-labelledby="title-t1">
+      <div class="section-head">
+        <span class="data-label">Tiết 1 · 45 phút · Hoạt động 1 → 2.1 → 2.2</span>
+        <h2 id="title-t1">Tiết 1: Săn bàn tay con người &amp; Hậu quả khi buông tay lái</h2>
+        <p class="muted">
+          Từ nhận định mở đầu về bảng tin video, học sinh mổ xẻ hồ sơ hệ thống đề xuất YouTube (mô tả 2021) để gọi đúng 3 vai trò và phân tích chuyện gì xảy ra với An toàn, Công bằng, Quyền lợi con người khi rút bỏ một vai.
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- HĐ 1: Poll -->
+        <article class="lab-card" aria-labelledby="lab-hd1-title">
+          <div class="lab-header">
+            <span class="chip chip-cyan">HĐ 1 · Mở đầu (5 phút)</span>
+            <span class="data-label">Phiếu 10.1.1 · Ô Nhận định</span>
+          </div>
+          <h3 id="lab-hd1-title">Ai cầm lái bảng tin của em?</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            Nhận định: <em>“Video hiện trên trang chủ của em do AI tự quyết định hoàn toàn, con người không còn vai trò gì.”</em>
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Chọn mức độ đồng ý">
+            <button type="button" class="btn" id="poll-btn-agree" onclick="setPollChoice('agree')">Đồng ý</button>
+            <button type="button" class="btn" id="poll-btn-disagree" onclick="setPollChoice('disagree')">Không đồng ý</button>
+            <button type="button" class="btn" id="poll-btn-unsure" onclick="setPollChoice('unsure')">Chưa chắc</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="poll-reason">Lí do ngắn của em (không ghi tài khoản hoặc video cá nhân đã xem):</label>
+            <input class="input-control" type="text" id="poll-reason" placeholder="Ví dụ: Vì người dùng vẫn bấm chọn, thích hoặc ẩn video..." oninput="savePollReason(this.value)">
+          </div>
+
+          <div id="poll-feedback" class="feedback-box" style="display: none;"></div>
+
+          <div class="well" aria-label="Phân bố quan điểm tham khảo trong lớp">
+            <span class="data-label">Phân bố ghi nhận mẫu tại lớp</span>
+            <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <div class="dist-row">
+                <div class="dist-meta"><span>Không đồng ý</span><span id="dist-disagree-val">62%</span></div>
+                <div class="bar-track"><div class="bar-fill sage" id="dist-disagree-bar" style="width: 62%;"></div></div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-meta"><span>Chưa chắc</span><span id="dist-unsure-val">25%</span></div>
+                <div class="bar-track"><div class="bar-fill amber" id="dist-unsure-bar" style="width: 25%;"></div></div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-meta"><span>Đồng ý</span><span id="dist-agree-val">13%</span></div>
+                <div class="bar-track"><div class="bar-fill coral" id="dist-agree-bar" style="width: 13%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- HĐ 2.1: Sorter + YouTube Simulation -->
+        <article class="lab-card" aria-labelledby="lab-hd21-title">
+          <div class="lab-header">
+            <span class="chip chip-cyan">HĐ 2.1 · Hình thành kiến thức (21 phút)</span>
+            <span class="data-label">10.A1.1 · Phiếu 10.1.2</span>
+          </div>
+          <h3 id="lab-hd21-title">Săn bàn tay con người (Hồ sơ YouTube 2021)</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            Xếp 6 việc cụ thể vào đúng vai trò: <strong>Sử dụng</strong>, <strong>Vận hành</strong> hoặc <strong>Tuỳ chỉnh</strong>. Sau đó thử mô phỏng nút bấm trên bảng tin YouTube.
+          </p>
+
+          <div id="role-sorter-list" style="display: grid; gap: var(--space-sm);"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkRoleSorter()">Kiểm tra phân vai (6 việc)</button>
+            <button type="button" class="btn" onclick="resetRoleSorter(this)">Làm lại</button>
+          </div>
+          <div id="sorter-feedback" class="feedback-box" style="display: none;"></div>
+
+          <details class="inline-detail">
+            <summary>Trải nghiệm mô phỏng PL10.1.3: Bấm “Không quan tâm” trên YouTube</summary>
+            <div style="display: grid; gap: var(--space-sm);">
+              <p class="muted" style="font-size: 0.9rem;">
+                Tình huống giả lập: Trang chủ có 8 video gợi ý, trong đó có <strong>3 video “thử thách ăn cay cấp độ cao”</strong>. Hãy bấm “Không quan tâm &amp; Xoá nhật kí” trên 1 video loại đó rồi tải lại để xem kết quả.
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sage" id="yt-action-btn" onclick="triggerYtSim()">Bấm “Không quan tâm” 1 video ăn cay</button>
+                <button type="button" class="btn" onclick="resetYtSim()">Khôi phục 8 video</button>
+              </div>
+              <div id="yt-sim-status" class="data-label">Trạng thái: 8 video gợi ý (3 video ăn cay cấp độ cao).</div>
+              <div id="yt-sim-grid" class="yt-grid"></div>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <!-- HĐ 2.2 Full-width panel -->
+      <article class="panel" aria-labelledby="lab-hd22-title">
+        <div class="lab-header">
+          <span class="chip chip-cyan">HĐ 2.2 · Hình thành kiến thức (19 phút)</span>
+          <span class="data-label">10.A1.2 · Phiếu 10.1.3 &amp; Phiếu cuối giờ</span>
+        </div>
+        <h3 id="lab-hd22-title">Bỏ một vai thì sao? — Ma trận 3 giá trị &amp; Chuyện thật AI Overviews</h3>
+        <p class="muted">
+          Chọn một trong bốn thẻ bỏ vai (A, B, C, D) để quan sát hậu quả dây chuyền lên <strong>An toàn</strong>, <strong>Công bằng</strong> và <strong>Quyền lợi con người</strong>, đồng thời giải thích vì sao AI không tự làm thay được.
+        </p>
+
+        <div class="btn-row" role="tablist" aria-label="Chọn thẻ bỏ vai A đến D">
+          <button type="button" class="btn btn-active" id="card-tab-A" onclick="selectDropCard('A')">Thẻ A: Bỏ người đánh giá chất lượng</button>
+          <button type="button" class="btn" id="card-tab-B" onclick="selectDropCard('B')">Thẻ B: Bỏ nút tuỳ chỉnh người dùng</button>
+          <button type="button" class="btn" id="card-tab-C" onclick="selectDropCard('C')">Thẻ C: Bỏ kiểm tra công bằng</button>
+          <button type="button" class="btn" id="card-tab-D" onclick="selectDropCard('D')">Thẻ D: Bỏ người phát hiện &amp; gỡ hại</button>
+        </div>
+
+        <div id="drop-card-view" class="well"></div>
+
+        <div class="well" style="border-left: 3px solid var(--data-3);">
+          <div class="hero-meta-row">
+            <span class="chip chip-amber">Chuyện có thật · AI Overviews (Google)</span>
+            <span class="data-label">Người dùng cũng là một bàn tay kiểm soát</span>
+          </div>
+          <p style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+            Khi tính năng tóm tắt AI Overviews xuất hiện trên công cụ tìm kiếm và đưa ra một số câu trả lời lạ hoặc lời khuyên sai, chính <strong>người dùng</strong> đã phát hiện, phản hồi và chia sẻ lên mạng xã hội (Google cũng lưu ý có nhiều ảnh chụp màn hình giả). Nhờ đó, <strong>đội ngũ kĩ sư của Google</strong> theo dõi báo cáo để sửa lỗi: phát hiện câu hỏi vô nghĩa, hạn chế nội dung châm biếm hoặc bài đăng dễ gây hiểu sai, và siết chặt giới hạn với câu hỏi sức khoẻ.
+          </p>
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9rem;">
+            Nguyên tắc Luật Trí tuệ nhân tạo (Luật số 134/2025/QH15): <em>“Phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người.”</em>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TIẾT 2 INTERACTIVE LABS -->
+    <section class="section-block" id="tiet-2" aria-labelledby="title-t2">
+      <div class="section-head sage">
+        <span class="data-label">Tiết 2 · 45 phút · Hoạt động 2.3 → 3 → 4</span>
+        <h2 id="title-t2">Tiết 2: Bản đồ rủi ro Đơn Nhanh, Tranh biện Video mờ &amp; Thẻ kiểm soát 5 ô</h2>
+        <p class="muted">
+          Từ hồ sơ giả định Đơn Nhanh và dẫn chứng thực tế vụ Foodinho, học sinh phân biệt rủi ro cá nhân/nhóm với rủi ro xã hội, tranh biện tình huống đầu ra AI chưa chắc chắn và hoàn thiện Thẻ kiểm soát cá nhân.
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- HĐ 2.3: Risk Map & Foodinho -->
+        <article class="lab-card" aria-labelledby="lab-hd23-title">
+          <div class="lab-header">
+            <span class="chip chip-sage">HĐ 2.3 · Hình thành kiến thức (17 phút)</span>
+            <span class="data-label">10.A2.1 &amp; 10.A1.1 · Phiếu 10.1.4</span>
+          </div>
+          <h3 id="lab-hd23-title">Bản đồ rủi ro ứng dụng “Đơn Nhanh” &amp; Vụ Foodinho</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            Đơn Nhanh (giả định) tự động ghép đơn, chấm điểm và khoá tài khoản như trường hợp anh Tuấn bị khoá oan. Bật nút dẫn chứng để đánh dấu (★) những rủi ro đã từng xảy ra thật trong <strong>vụ Foodinho</strong> (theo tóm tắt của cơ quan bảo vệ dữ liệu Ý).
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-sage" id="btn-foodinho-toggle" onclick="toggleFoodinho()">Hiện dẫn chứng vụ Foodinho (★)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tính năng AI</th>
+                  <th>Rủi ro &amp; Đối tượng chịu thiệt</th>
+                  <th>Điểm con người can thiệp</th>
+                </tr>
+              </thead>
+              <tbody id="risk-map-body"></tbody>
+            </table>
+          </div>
+
+          <div id="foodinho-note" class="feedback-box warn" style="display: none;">
+            <strong>Ghi chú dẫn chứng Foodinho (Ý):</strong>
+            <span>Theo bản tóm tắt chính thức của cơ quan bảo vệ dữ liệu Ý, hệ thống quản lí tài xế tự động thiếu minh bạch về cách chấm điểm, không cho người lao động biết lí do cụ thể và không có người xem xét ý kiến phản hồi trước khi áp bất lợi. Những rủi ro về công bằng và quyền giải trình trên bản đồ giả định Đơn Nhanh đã xảy ra ngoài đời thực.</span>
+          </div>
+        </article>
+
+        <!-- HĐ 3: Video mờ biển số -->
+        <article class="lab-card" aria-labelledby="lab-hd3-title">
+          <div class="lab-header">
+            <span class="chip chip-sage">HĐ 3 · Luyện tập (12 phút)</span>
+            <span class="data-label">10.A1.2 · Thẻ tiêu chí mồi</span>
+          </div>
+          <h3 id="lab-hd3-title">Tranh biện: Video mờ biển số (Anh Hùng)</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            Tình huống giả định: Phụ huynh gửi video quay xa một xe có thùng hàng Đơn Nhanh vượt đèn đỏ trước cổng trường tiểu học lúc tan học. Vì biển số bị mờ, AI ghép với anh Hùng (chưa từng vi phạm) ở <strong>“mức khớp: trung bình”</strong>.
+          </p>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="opt-pa1" onclick="selectCaseOption('PA1')">Phương án 1: Khoá ngay không cần người xem</button>
+            <button type="button" class="btn btn-active" id="opt-pa2" onclick="selectCaseOption('PA2')">Phương án 2: Chưa khoá, người xem xét trong 24h</button>
+          </div>
+
+          <div id="case-option-analysis" class="well"></div>
+
+          <div class="well">
+            <span class="data-label">Kiểm tra Thẻ tiêu chí mồi (chọn 2 tiêu chí đo được trên Phương án 1):</span>
+            <div id="criteria-list" style="display: grid; gap: var(--space-xs); margin-top: var(--space-sm);"></div>
+            <div id="criteria-feedback" class="feedback-box" style="margin-top: var(--space-sm); display: none;"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- HĐ 4: 5-box Control Card Builder -->
+      <article class="panel" aria-labelledby="lab-hd4-title">
+        <div class="lab-header">
+          <span class="chip chip-sage">HĐ 4 · Vận dụng (16 phút)</span>
+          <span class="data-label">Minh chứng cá nhân chính: 10.A1.1 · 10.A1.2 · 10.A2.1</span>
+        </div>
+        <h3 id="lab-hd4-title">Thẻ kiểm soát 5 ô của em &amp; Bảng kiểm đồng đẳng</h3>
+        <p class="muted">
+          Tự xây dựng Thẻ kiểm soát 5 ô cho một sản phẩm AI cụ thể (hoặc nạp nhanh ví dụ mẫu để tham khảo), đối chiếu tiêu chí đồng đẳng và tổng kết lại nhận định ở đầu bài.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="loadSampleControlCard('youtube')">Nạp mẫu 1: Đề xuất video</button>
+          <button type="button" class="btn" onclick="loadSampleControlCard('translate')">Nạp mẫu 2: Ứng dụng dịch / học ngoại ngữ</button>
+          <button type="button" class="btn" onclick="exportControlCard()">Tải thẻ kiểm soát (.txt)</button>
+          <button type="button" class="btn" onclick="clearControlCard(this)">Xoá thẻ</button>
+        </div>
+
+        <div class="control-card-grid">
+          <div class="well field-group">
+            <label class="field-label" for="cc-product">Ô 1. Tên sản phẩm AI em chọn</label>
+            <input class="input-control" id="cc-product" type="text" placeholder="Ví dụ: Hệ thống đề xuất video / Ứng dụng học tiếng Anh AI" oninput="saveControlCardField('product', this.value)">
+
+            <label class="field-label" for="cc-role-use" style="margin-top: var(--space-sm);">Ô 2a. Việc thuộc vai SỬ DỤNG (ai làm gì?)</label>
+            <input class="input-control" id="cc-role-use" type="text" placeholder="Ví dụ: Học sinh bấm xem video bài giảng gợi ý" oninput="saveControlCardField('roleUse', this.value)">
+
+            <label class="field-label" for="cc-role-op" style="margin-top: var(--space-sm);">Ô 2b. Việc thuộc vai VẬN HÀNH (ai làm gì?)</label>
+            <input class="input-control" id="cc-role-op" type="text" placeholder="Ví dụ: Đội ngũ kĩ sư và người đánh giá kiểm tra, gỡ nội dung sai lệch" oninput="saveControlCardField('roleOp', this.value)">
+
+            <label class="field-label" for="cc-role-cust" style="margin-top: var(--space-sm);">Ô 2c. Việc thuộc vai TUỲ CHỈNH (ai làm gì?)</label>
+            <input class="input-control" id="cc-role-cust" type="text" placeholder="Ví dụ: Người dùng bấm Không quan tâm; nhà vận hành chỉnh trọng số" oninput="saveControlCardField('roleCust', this.value)">
+          </div>
+
+          <div class="well field-group">
+            <label class="field-label" for="cc-risk-human">Ô 3a. Rủi ro cho CON NGƯỜI (tính năng nào? ai bị ảnh hưởng?)</label>
+            <textarea class="textarea-control" id="cc-risk-human" placeholder="Có thể ... do tính năng ... ảnh hưởng tới ... (chỗ can thiệp: ...)" oninput="saveControlCardField('riskHuman', this.value)"></textarea>
+
+            <label class="field-label" for="cc-risk-society" style="margin-top: var(--space-sm);">Ô 3b. Rủi ro cho XÃ HỘI (lan rộng ra nhiều người / niềm tin chung)</label>
+            <textarea class="textarea-control" id="cc-risk-society" placeholder="Có thể ... do tính năng ... ảnh hưởng tới cộng đồng / niềm tin chung ..." oninput="saveControlCardField('riskSociety', this.value)"></textarea>
+          </div>
+
+          <div class="well field-group">
+            <label class="field-label" for="cc-why-control">Ô 4. Vì sao con người cần kiểm soát? (Chuỗi nhân quả gắn 2 giá trị khác nhau)</label>
+            <textarea class="textarea-control" id="cc-why-control" style="min-height: 120px;" placeholder="Nếu bỏ việc kiểm soát ... thì có thể ... (giá trị 1: ...), cũng có thể ... (giá trị 2: ...), vì hệ thống không tự biết ..." oninput="saveControlCardField('whyControl', this.value)"></textarea>
+
+            <label class="field-label" for="cc-ai-declare" style="margin-top: var(--space-sm);">Ô 5. Em có dùng công cụ AI khi làm thẻ này không?</label>
+            <select class="select-control" id="cc-ai-declare" onchange="saveControlCardField('aiDeclare', this.value)">
+              <option value="">-- Chọn khai báo trung thực --</option>
+              <option value="Không sử dụng công cụ AI (làm độc lập trên lớp)">Không sử dụng công cụ AI (làm độc lập trên lớp)</option>
+              <option value="Có tham khảo AI ngoài giờ trong phạm vi GV cho phép, đã kiểm chứng và ghi rõ">Có tham khảo AI ngoài giờ trong phạm vi GV cho phép, đã kiểm chứng và ghi rõ</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cc-checklist-status" class="feedback-box"></div>
+      </article>
+    </section>
+
+    <!-- 20 INTERACTIVE QUIZ QUESTIONS -->
+    <section class="section-block" id="trac-nghiem" aria-labelledby="title-quiz">
+      <div class="section-head amber">
+        <span class="data-label">Kiểm tra đánh giá tổng hợp · Chấm điểm tự động &amp; Giải thích chi tiết</span>
+        <h2 id="title-quiz">Trọn bộ 20 Câu hỏi Trắc nghiệm Tương tác</h2>
+        <p class="muted">
+          Gồm 15 câu trắc nghiệm 4 lựa chọn (A, B, C, D) và 5 câu Đúng / Sai bám sát ba YCCĐ (10.A1.1, 10.A1.2, 10.A2.1), hồ sơ YouTube, AI Overviews, Đơn Nhanh, Foodinho và an toàn dữ liệu. Bấm chọn đáp án để xem giải thích ngay lập tức.
+        </p>
+      </div>
+
+      <div class="quiz-summary" aria-live="polite">
+        <div>
+          <span class="data-label">Tiến độ hoàn thành</span>
+          <div class="metric-value" id="quiz-progress-text">0 / 20 câu</div>
+        </div>
+        <div>
+          <span class="data-label">Số câu trả lời đúng</span>
+          <div class="metric-value" id="quiz-score-text" style="color: var(--tertiary);">0 / 20</div>
+        </div>
+        <div>
+          <span class="data-label">Tỉ lệ chính xác</span>
+          <div class="metric-value" id="quiz-pct-text" style="color: var(--primary);">0%</div>
+        </div>
+        <div class="btn-row" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" onclick="revealAllQuizAnswers()">Xem toàn bộ đáp án</button>
+          <button type="button" class="btn" onclick="resetAllQuiz(this)">Làm lại 20 câu</button>
+        </div>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Lọc phần câu hỏi">
+        <button type="button" class="btn btn-active" id="qfilter-all" onclick="setQuizFilter('all')">Tất cả (20 câu)</button>
+        <button type="button" class="btn" id="qfilter-mcq" onclick="setQuizFilter('mcq')">Phần I: 15 câu Trắc nghiệm (A/B/C/D)</button>
+        <button type="button" class="btn" id="qfilter-tf" onclick="setQuizFilter('tf')">Phần II: 5 câu Đúng / Sai</button>
+      </div>
+
+      <div id="quiz-container" class="quiz-list"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p class="data-label">
+        Nguồn tư liệu: Kế hoạch bài dạy &amp; Phụ lục Bài 1 (Giáo dục AI Lớp 10) · Khung nội dung QĐ 2422/QĐ-BGDĐT · Hồ sơ YouTube 2021 · Tư liệu Foodinho &amp; Luật Trí tuệ nhân tạo.
+      </p>
+      <p class="footer-school-credit">Trường THPT Mộ Đức - Nguyễn Thị Hồng Hoa</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Backtick template literals for safe string escaping)
+       ========================================================================= */
+    const LESSON_ACTIVITIES = [
+      {
+        id: `hd1`,
+        code: `HĐ 1`,
+        period: `Tiết 1`,
+        duration: `5 phút`,
+        yccd: `Định hướng 10.A1.2`,
+        title: `Mở đầu: Ai cầm lái bảng tin của em?`,
+        focus: `Khảo sát nhận định “Video hiện trên trang chủ của em do AI tự quyết định hoàn toàn, con người không còn vai trò gì”.`,
+        steps: [
+          `B1 (1'): GV nêu câu hỏi trên Ô Nhận định (Phiếu 10.1.1).`,
+          `B2 (1'): HS khoanh Đồng ý / Không đồng ý / Chưa chắc và viết 1 lí do.`,
+          `B3 (2'): Cả lớp giơ tay đồng loạt; ghi phân bố lựa chọn ở góc bảng.`,
+          `B4 (1'): Chưa chốt đúng sai, nêu câu hỏi lớn về các tay lái của con người.`
+        ],
+        product: `Ô nhận định cá nhân (Phiếu 10.1.1); định hướng nhận ra lỗi sai ở chữ “hoàn toàn” và “không còn vai trò gì”.`,
+        safety: `Không dùng công cụ AI; HS không kể tài khoản hay video cá nhân đã xem.`
+      },
+      {
+        id: `hd21`,
+        code: `HĐ 2.1`,
+        period: `Tiết 1`,
+        duration: `21 phút`,
+        yccd: `10.A1.1`,
+        title: `Hình thành kiến thức: Săn bàn tay con người`,
+        focus: `Đọc hồ sơ đề xuất video YouTube (2021), xếp các việc vào 3 vai: Sử dụng, Vận hành, Tuỳ chỉnh (tầng người dùng & tầng nhà vận hành).`,
+        steps: [
+          `B1 (3'): GV minh hoạ 3 vai bằng ví dụ bàn phím gợi ý từ, giao Phiếu 10.1.2.`,
+          `B2 (11'): Nhóm xếp 6 việc in sẵn, tìm thêm 2–3 việc trong hồ sơ; mỗi HS viết dòng “Việc của em”.`,
+          `B3 (4'): 2 nhóm báo cáo việc tự tìm & câu phân hoá (chấm sao khảo sát).`,
+          `B4 (3'): Chốt kiến thức & xem kết quả mô phỏng bấm “Không quan tâm”.`
+        ],
+        product: `Phiếu 10.1.2 (nhóm), dòng “Việc của em” (cá nhân). Người xem chỉ giữ một phần tay lái.`,
+        safety: `Chỉ GV thao tác máy nếu có, không chiếu lịch sử xem thật; nhấn mạnh nguồn tự mô tả của YouTube năm 2021.`
+      },
+      {
+        id: `hd22`,
+        code: `HĐ 2.2`,
+        period: `Tiết 1`,
+        duration: `19 phút`,
+        yccd: `10.A1.2`,
+        title: `Hình thành kiến thức: Bỏ một vai thì sao?`,
+        focus: `Phân tích hậu quả khi rút bỏ một bàn tay con người (Thẻ A–D) theo 3 giá trị: An toàn, Công bằng, Quyền lợi con người; đọc thẻ AI Overviews.`,
+        steps: [
+          `B1 (2'): Chia 4 thẻ bỏ vai A, B, C, D cho các nhóm.`,
+          `B2 (10'): Điền bảng hậu quả (6'), đọc thẻ thật AI Overviews (2'), viết phiếu cuối giờ (2').`,
+          `B3 (5'): Các nhóm báo cáo và phản biện: “Hệ thống có tự làm thay được không?”.`,
+          `B4 (2'): Chốt chuỗi nhân quả và nguyên tắc Luật Trí tuệ nhân tạo.`
+        ],
+        product: `Phiếu 10.1.3 (nhóm) & Phiếu cuối giờ cá nhân theo chuỗi nhân quả gắn một giá trị.`,
+        safety: `Không dùng công cụ AI; kể đúng công bố về AI Overviews; HS tự suy luận trước khi chốt.`
+      },
+      {
+        id: `hd23`,
+        code: `HĐ 2.3`,
+        period: `Tiết 2`,
+        duration: `17 phút`,
+        yccd: `10.A2.1, 10.A1.1`,
+        title: `Hình thành kiến thức: Bản đồ rủi ro Đơn Nhanh & Vụ Foodinho`,
+        focus: `Lập bản đồ rủi ro (cá nhân, nhóm người, xã hội) cho ứng dụng giả định Đơn Nhanh; gắn tính năng và điểm can thiệp; đối chiếu vụ thật Foodinho.`,
+        steps: [
+          `B1 (2'): Đọc câu chuyện anh Tuấn bị khoá oan, yêu cầu lập bản đồ ít nhất 3 dòng.`,
+          `B2 (9'): Nhóm điền bản đồ rủi ro và đổi chéo góp ý bằng bút khác màu.`,
+          `B3 (4'): GV đọc thẻ dẫn chứng Foodinho (Ý), nhóm đánh dấu ★ rủi ro đã xảy ra thật.`,
+          `B4 (2'): Chốt mối nối giữa “ai can thiệp” và “vì sao cần kiểm soát”.`
+        ],
+        product: `Phiếu 10.1.4 (nhóm) có đủ rủi ro cho con người và cho xã hội kèm điểm can thiệp.`,
+        safety: `Đơn Nhanh và anh Tuấn là giả định; không nêu tên doanh nghiệp Việt Nam thật; Foodinho chỉ nêu theo tóm tắt của cơ quan dữ liệu Ý.`
+      },
+      {
+        id: `hd3`,
+        code: `HĐ 3`,
+        period: `Tiết 2`,
+        duration: `12 phút`,
+        yccd: `10.A1.2`,
+        title: `Luyện tập: Video mờ biển số`,
+        focus: `Tranh biện Phương án 1 (AI tự khoá khi “mức khớp: trung bình”) vs Phương án 2 (có người xem xét trong 24h); chọn 2 tiêu chí kiểm tra được.`,
+        steps: [
+          `B1 (2'): Đọc thẻ phản ánh anh Hùng và chia cặp đóng vai đại diện công ty / tài xế.`,
+          `B2 (3'): Tranh biện 30 giây/bạn; cặp chọn 2 tiêu chí kiểm tra được trên thẻ mồi.`,
+          `B3 (5'): Biểu quyết, tranh biện gắn giá trị, soi tiêu chí (4) “phải hợp lí” chưa kiểm tra được.`,
+          `B4 (2'): GV chốt: đầu ra AI chưa chắc chắn không nên tự gây thiệt hại cho người khác.`
+        ],
+        product: `Lập luận gắn với giá trị & Ô Thẻ tiêu chí mồi trên Phiếu 10.1.1.`,
+        safety: `Tình huống giả định; nhấn mạnh biển số và hình ảnh người đi đường là dữ liệu định danh cá nhân.`
+      },
+      {
+        id: `hd4`,
+        code: `HĐ 4`,
+        period: `Tiết 2`,
+        duration: `16 phút`,
+        yccd: `10.A1.1, 10.A1.2, 10.A2.1`,
+        title: `Vận dụng: Thẻ kiểm soát 5 ô của em`,
+        focus: `Mỗi HS lập Thẻ kiểm soát 5 ô cho một sản phẩm AI tự chọn, kiểm tra đồng đẳng, sửa bằng bút khác màu và quay lại nhận định đầu giờ.`,
+        steps: [
+          `B1 (1'): Nêu 3 tiêu chí bảng kiểm tra đồng đẳng và quy tắc dữ liệu cá nhân.`,
+          `B2 (10'): HS hoàn thành 5 ô thẻ kiểm soát (9') và dòng “Cuối bài” (1').`,
+          `B3 (3'): Đổi chéo kiểm tra đồng đẳng, góp ý và tự chỉnh sửa.`,
+          `B4 (2'): So sánh phân bố nhận định đầu giờ – cuối giờ, chốt thông điệp toàn bài.`
+        ],
+        product: `Thẻ kiểm soát 5 ô trên mặt 2 Phiếu 10.1.1 (minh chứng cá nhân chính của cả 3 YCCĐ).`,
+        safety: `HS không dùng AI trong giờ; ô 5 khai báo trung thực việc có sử dụng công cụ AI hay không.`
+      }
+    ];
+
+    const ROLE_SORTER_ITEMS = [
+      {
+        id: `task1`,
+        text: `Người xem bấm chọn và xem video đề xuất trên trang chủ`,
+        correct: `Sử dụng`,
+        explain: `Người xem trực tiếp tiêu thụ/sử dụng sản phẩm AI.`
+      },
+      {
+        id: `task2`,
+        text: `Người xem bấm nút “Không quan tâm” hoặc xoá video khỏi nhật kí xem`,
+        correct: `Tuỳ chỉnh`,
+        explain: `Tuỳ chỉnh ở tầng người dùng để điều chỉnh gợi ý cho riêng mình.`
+      },
+      {
+        id: `task3`,
+        text: `Người đánh giá và chuyên gia chấm điểm chất lượng thông tin của video`,
+        correct: `Vận hành`,
+        explain: `Hoạt động đánh giá, kiểm tra chất lượng đầu ra thuộc khâu vận hành hệ thống.`
+      },
+      {
+        id: `task4`,
+        text: `Đội ngũ nền tảng rà soát, phát hiện và gỡ bỏ nội dung độc hại vi phạm chính sách`,
+        correct: `Vận hành`,
+        explain: `Giám sát an toàn và xử lí vi phạm thường xuyên là việc của đội ngũ vận hành.`
+      },
+      {
+        id: `task5`,
+        text: `Đội ngũ kĩ sư nền tảng đặt tiêu chí, điều chỉnh trọng số mục tiêu đề xuất cho mọi người`,
+        correct: `Tuỳ chỉnh`,
+        explain: `Tuỳ chỉnh ở tầng nhà vận hành nhằm định hình hành vi hệ thống cho toàn cộng đồng.`
+      },
+      {
+        id: `task6`,
+        text: `Người xem trả lời khảo sát chấm sao cho video vừa xem`,
+        correct: `Tuỳ chỉnh`,
+        explain: `Chấm sao vừa phục vụ phản hồi sử dụng, vừa góp phần gián tiếp tuỳ chỉnh gợi ý cho người khác.`
+      }
+    ];
+
+    const DROP_CARDS = {
+      A: {
+        title: `Thẻ A · Bỏ vai trò người đánh giá chất lượng thông tin`,
+        safety: `Video sai lệch về sức khoẻ hoặc nội dung giật gân có thể được đẩy và gợi ý cho rất nhiều người.`,
+        fairness: `Các kênh nhỏ làm nội dung chính xác nhưng ít giật gân có thể bị chìm và ít được gợi ý hơn.`,
+        rights: `Người xem khó tiếp cận được nguồn thông tin đáng tin cậy và đúng sự thật.`,
+        why: `Hệ thống chỉ đọc được tín hiệu bấm và thời gian xem; nó không tự phân biệt được thông tin nào đúng, sai hay độc hại nếu con người không đặt tiêu chí và đánh giá.`
+      },
+      B: {
+        title: `Thẻ B · Bỏ nút tuỳ chỉnh của người dùng (“Không quan tâm”, xoá lịch sử)`,
+        safety: `Chỉ một lần lỡ bấm nhầm vào nội dung xấu có thể kéo theo hàng loạt đề xuất độc hại tương tự.`,
+        fairness: `Nhóm người dùng có nhu cầu khác biệt không được điều chỉnh luồng thông tin phù hợp với mình.`,
+        rights: `Người dùng mất quyền kiểm soát dữ liệu hành vi và không gian trải nghiệm của chính mình.`,
+        why: `Nếu người dùng không có nút phản hồi, hệ thống không tự hiểu được em muốn dừng xem loại nội dung nào.`
+      },
+      C: {
+        title: `Thẻ C · Bỏ kiểm tra công bằng của đội ngũ vận hành`,
+        safety: `Nội dung thiếu đa dạng dễ tạo hiệu ứng buồng vang thông tin thiên lệch cho người xem.`,
+        fairness: `Video của một nhóm nhà sáng tạo nội dung có thể bị giảm đề xuất bất công mà không ai phát hiện.`,
+        rights: `Họ bị mất cơ hội được cộng đồng biết đến một cách bình đẳng dù nội dung chất lượng.`,
+        why: `Hệ thống chỉ tối ưu mục tiêu con người đặt (lượt bấm, thời gian xem); “công bằng” không tự xuất hiện nếu không có người kiểm tra.`
+      },
+      D: {
+        title: `Thẻ D · Bỏ người phát hiện và gỡ bỏ đầu ra gây hại`,
+        safety: `Nhiều người có thể làm theo các thử thách nguy hiểm hoặc lời khuyên sai lệch gây tổn thương.`,
+        fairness: `Trẻ em và người ít kinh nghiệm dễ bị tổn thương hơn nhóm người trưởng thành có kinh nghiệm.`,
+        rights: `Quyền được bảo vệ và tiếp cận môi trường thông tin an toàn của người dùng bị xâm phạm.`,
+        why: `Khi không phân công người kiểm tra và gỡ bỏ, AI không tự biết đầu ra nào đang gây hại ngoài đời thực.`
+      }
+    };
+
+    const RISK_MAP_ROWS = [
+      {
+        feature: `Tự động ghép &amp; khoá tài khoản khi có phản ánh`,
+        risk: `Anh Tuấn (cá nhân) bị khoá tài khoản oan do lỗi định vị/nhận diện, mất thu nhập ngay lập tức.`,
+        scope: `Một người`,
+        foodinho: true,
+        intervention: `Vận hành: Nhân viên xem xét bằng chứng, cho phép giải trình trước khi khoá.`
+      },
+      {
+        feature: `Chấm điểm hiệu suất theo tốc độ giao hàng`,
+        risk: `Tài xế khu vực hay kẹt xe, ngập nước (nhóm người) bị trừ điểm oan dù không phải lỗi cá nhân.`,
+        scope: `Một nhóm người`,
+        foodinho: true,
+        intervention: `Tuỳ chỉnh: Đội ngũ nền tảng điều chỉnh cách tính điểm khi thời tiết xấu / ùn tắc.`
+      },
+      {
+        feature: `Thuật toán thưởng – phạt ép thời gian giao đơn`,
+        risk: `Hàng nghìn tài xế chạy vội, vượt đèn đỏ gây mất an toàn giao thông đô thị và xói mòn niềm tin cộng đồng.`,
+        scope: `Cả xã hội`,
+        foodinho: false,
+        intervention: `Tuỳ chỉnh &amp; Vận hành: Gỡ bỏ cơ chế ép thời gian bất khả thi; thiết lập ngưỡng an toàn giao thông.`
+      },
+      {
+        feature: `Chấm điểm &amp; phân loại tự động không giải thích lí do`,
+        risk: `Người lao động mất quyền được biết vì sao mình bị đánh giá thấp và không có kênh khiếu nại hiệu quả.`,
+        scope: `Một nhóm người / Xã hội`,
+        foodinho: true,
+        intervention: `Vận hành: Công khai tiêu chí, hiển thị lí do rõ ràng và mở cổng tiếp nhận phản hồi.`
+      }
+    ];
+
+    const CRITERIA_ITEMS = [
+      {
+        id: `c1`,
+        text: `(1) Nếu phản ánh đúng, học sinh và người đi đường được bảo vệ kịp thời.`,
+        testable: true,
+        note: `Kiểm tra được: Phương án 1 hành động nhanh để bảo vệ an toàn đường phố, nhưng lại đánh đổi bằng nguy cơ khoá oan người vô tội.`
+      },
+      {
+        id: `c2`,
+        text: `(2) Không khoá ai khi hệ thống chỉ báo “mức khớp: trung bình” mà chưa có người xem lại.`,
+        testable: true,
+        note: `Kiểm tra được rất rõ: Phương án 1 vi phạm trực tiếp tiêu chí này vì khoá ngay dù AI chỉ báo khớp trung bình.`
+      },
+      {
+        id: `c3`,
+        text: `(3) Người bị phản ánh được biết lí do và được trình bày ý kiến trước khi bị quyết định.`,
+        testable: true,
+        note: `Kiểm tra được rất rõ: Phương án 1 đẩy gánh nặng tự chứng minh về sau cho anh Hùng, vi phạm quyền giải trình.`
+      },
+      {
+        id: `c4`,
+        text: `(4) Cách xử lí phải hợp lí.`,
+        testable: false,
+        note: `Chưa kiểm tra được! Vì chữ “hợp lí” quá mơ hồ, mỗi người hiểu một kiểu và không có dấu hiệu đo lường cụ thể.`
+      },
+      {
+        id: `c5`,
+        text: `(5) Công ty xử lí xong càng nhanh càng tốt.`,
+        testable: true,
+        note: `Kiểm tra được về mặt tốc độ, nhưng nếu đặt nhanh lên trên độ chính xác sẽ gây bất công cho tài xế.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      // 15 MCQ Questions (A, B, C, D)
+      {
+        id: `q1`,
+        type: `mcq`,
+        tag: `10.A1.1 · Ba vai trò`,
+        question: `Theo nội dung Bài 1, ba vai trò của con người trong một hệ thống AI gồm những vai nào?`,
+        options: [
+          `Lập trình, thiết kế giao diện, quảng cáo`,
+          `Sử dụng, vận hành, tuỳ chỉnh`,
+          `Khởi tạo, lưu trữ, xoá bỏ`,
+          `Giám sát, xử phạt, bồi thường`
+        ],
+        answer: 1,
+        explanation: `Trong một hệ thống AI (như hệ thống đề xuất video), con người tham gia ở ba vai: Sử dụng, Vận hành và Tuỳ chỉnh.`
+      },
+      {
+        id: `q2`,
+        type: `mcq`,
+        tag: `10.A1.1 · Hồ sơ YouTube`,
+        question: `Trong hệ thống đề xuất video của YouTube (mô tả năm 2021), việc làm nào sau đây thuộc vai trò Vận hành?`,
+        options: [
+          `Người xem bấm vào video trên trang chủ để giải trí`,
+          `Người xem bấm nút “Không quan tâm” để ẩn video không thích`,
+          `Chuyên gia và người đánh giá chấm điểm chất lượng thông tin của video`,
+          `Người xem xoá một video khỏi nhật kí xem cá nhân`
+        ],
+        answer: 2,
+        explanation: `Chuyên gia, người đánh giá chất lượng thông tin và đội ngũ rà soát vi phạm là các chủ thể thực hiện vai trò Vận hành hệ thống.`
+      },
+      {
+        id: `q3`,
+        type: `mcq`,
+        tag: `10.A1.1 · Hai tầng tuỳ chỉnh`,
+        question: `Vai trò Tuỳ chỉnh trong hệ thống AI được phân chia thành hai tầng nào sau đây?`,
+        options: [
+          `Tầng phần cứng và tầng phần mềm`,
+          `Tầng học sinh và tầng giáo viên`,
+          `Tầng của người dùng và tầng của nhà vận hành`,
+          `Tầng dữ liệu đầu vào và tầng kết quả đầu ra`
+        ],
+        answer: 2,
+        explanation: `Tuỳ chỉnh có hai tầng: người dùng tự điều chỉnh cho riêng mình (xoá nhật kí, ẩn chủ đề) và nhà vận hành tuỳ chỉnh mục tiêu, trọng số cho mọi người.`
+      },
+      {
+        id: `q4`,
+        type: `mcq`,
+        tag: `10.A1.1 · Mô phỏng YouTube`,
+        question: `Trong thẻ mô phỏng YouTube (8 video gợi ý có 3 video “thử thách ăn cay cấp độ cao”), khi người xem bấm “Không quan tâm” 1 video và xoá nó khỏi nhật kí rồi tải lại trang, kết quả nào xảy ra?`,
+        options: [
+          `Cả 8 video biến mất và AI tự sinh video hoàn toàn mới`,
+          `Video vừa bấm không còn, còn 2 video cùng loại; phần gợi ý còn lại vẫn do hệ thống và cài đặt nền tảng quyết định`,
+          `Không có bất kì thay đổi nào trên trang chủ`,
+          `Toàn bộ video ăn cay bị xoá vĩnh viễn khỏi máy chủ toàn cầu`
+        ],
+        answer: 1,
+        explanation: `Người xem chỉ giữ một phần tay lái (tuỳ chỉnh cho riêng mình); phần còn lại vẫn phụ thuộc vào cơ chế và tiêu chí của đội ngũ vận hành nền tảng.`
+      },
+      {
+        id: `q5`,
+        type: `mcq`,
+        tag: `10.A1.1 · Phân hoá`,
+        question: `Khi người xem trả lời khảo sát chấm sao cho video vừa xem, điều này có góp phần tuỳ chỉnh hệ thống cho người khác không?`,
+        options: [
+          `Không hề tác động đến bất kì ai khác`,
+          `Có, một phần nhỏ và gián tiếp vì dữ liệu chấm sao góp vào tín hiệu chọn video cho mọi người`,
+          `Có, người xem lập tức trở thành quản trị viên hệ thống`,
+          `Không, vì hệ thống AI bỏ qua toàn bộ khảo sát của người dùng`
+        ],
+        answer: 1,
+        explanation: `Phản hồi chấm sao từ người xem trở thành dữ liệu đầu vào giúp hệ thống điều chỉnh chất lượng gợi ý cho cộng đồng một cách gián tiếp.`
+      },
+      {
+        id: `q6`,
+        type: `mcq`,
+        tag: `10.A1.2 · Bản chất kiểm soát`,
+        question: `Vì sao con người bắt buộc phải kiểm soát hệ thống AI?`,
+        options: [
+          `Vì hệ thống AI luôn tính toán chậm hơn con người`,
+          `Vì AI tối ưu mục tiêu con người đặt và chỉ nhận ra điều sai, có hại, bất công trong phạm vi con người đã đặt tiêu chí, đánh giá, kiểm tra`,
+          `Vì AI không thể đọc được dữ liệu số lượng lớn`,
+          `Vì pháp luật cấm ứng dụng AI vào sản xuất và học tập`
+        ],
+        answer: 1,
+        explanation: `AI không có nhận thức đạo đức tự thân; nó tối ưu mục tiêu (như lượt bấm) và không tự biết điều sai hay bất công nếu thiếu tiêu chí kiểm tra của con người.`
+      },
+      {
+        id: `q7`,
+        type: `mcq`,
+        tag: `10.A1.2 · Thẻ A (An toàn)`,
+        question: `Nếu rút bỏ vai trò người đánh giá chất lượng thông tin khỏi hệ thống đề xuất video (Thẻ A), rủi ro nào dễ đe doạ trực tiếp giá trị An toàn?`,
+        options: [
+          `Video sai lệch về sức khoẻ, giật gân có thể được gợi ý cho rất nhiều người`,
+          `Kênh lớn bị mất toàn bộ nút bấm đăng kí`,
+          `Người dùng quên mật khẩu tài khoản email`,
+          `Tốc độ mạng Internet toàn cầu giảm xuống bằng không`
+        ],
+        answer: 0,
+        explanation: `Khi không có người đánh giá chất lượng, hệ thống chỉ bám theo lượt bấm/xem và dễ lan truyền nội dung giật gân, sai kiến thức sức khoẻ.`
+      },
+      {
+        id: `q8`,
+        type: `mcq`,
+        tag: `10.A1.2 · Thẻ C (Công bằng)`,
+        question: `Khi đội ngũ vận hành bỏ qua bước kiểm tra công bằng (Thẻ C), hậu quả nào có thể nảy sinh mà hệ thống không tự phát hiện?`,
+        options: [
+          `Mọi video đều đạt đúng 1 triệu lượt xem`,
+          `Video của một nhóm người sáng tạo nội dung ít được gợi ý hơn một cách bất công`,
+          `Điện thoại không thể phát được âm thanh`,
+          `Tất cả video đều chuyển thành văn bản tĩnh`
+        ],
+        answer: 1,
+        explanation: `Tính “công bằng” không tự động xuất hiện trong thuật toán tối ưu lượt bấm nếu con người không chủ động đặt tiêu chí và kiểm tra.`
+      },
+      {
+        id: `q9`,
+        type: `mcq`,
+        tag: `10.A1.2 · AI Overviews`,
+        question: `Trong câu chuyện có thật về tính năng AI Overviews của Google đưa ra câu trả lời sai lạ, những ai đã góp tay phát hiện và khắc phục?`,
+        options: [
+          `AI tự nhận ra lỗi và tự sửa mà không cần con người`,
+          `Người dùng phát hiện, phản hồi/chia sẻ và đội ngũ Google theo dõi báo cáo để điều chỉnh giới hạn`,
+          `Cơ quan điện lực tắt máy chủ tìm kiếm`,
+          `Không ai phát hiện ra nên lỗi tồn tại mãi mãi`
+        ],
+        answer: 1,
+        explanation: `Người dùng phản hồi lỗi thực tế và đội ngũ kĩ sư điều chỉnh giới hạn (câu hỏi vô nghĩa, nội dung châm biếm, sức khoẻ) chứng minh vai trò kiểm soát từ cả hai phía.`
+      },
+      {
+        id: `q10`,
+        type: `mcq`,
+        tag: `10.A2.1 · Đơn Nhanh`,
+        question: `Trong hồ sơ giả định “Đơn Nhanh”, tình huống nào sau đây được xếp vào nhóm Rủi ro cho xã hội?`,
+        options: [
+          `Một mình anh Tuấn bị khoá nhầm tài khoản trong 2 giờ`,
+          `Một tài xế bị giao nhầm địa chỉ một gói hàng nhỏ`,
+          `Cơ chế tính điểm ép thời gian khiến hàng nghìn tài xế chạy ẩu, vượt đèn đỏ, đe doạ an toàn giao thông chung và niềm tin cộng đồng`,
+          `Xe máy của một tài xế bị thủng lốp giữa đường`
+        ],
+        answer: 2,
+        explanation: `Rủi ro cho xã hội là rủi ro có sức lan rộng tới nhiều người, cộng đồng, niềm tin chung hoặc an toàn chung (như an toàn giao thông).`
+      },
+      {
+        id: `q11`,
+        type: `mcq`,
+        tag: `10.A2.1 · Vụ Foodinho`,
+        question: `Dẫn chứng thực tế về vụ Foodinho (theo tóm tắt của cơ quan bảo vệ dữ liệu Ý) khẳng định điều gì trong bài học?`,
+        options: [
+          `Hệ thống chấm điểm, phân đơn tự động thiếu minh bạch và thiếu con người xem xét có thể gây bất công thật cho người lao động`,
+          `Tài xế giao hàng không bao giờ bị ảnh hưởng bởi phần mềm`,
+          `Ứng dụng công nghệ không cần thông báo quy tắc cho người dùng`,
+          `AI được quyền thay thế toà án để kết luận vi phạm`
+        ],
+        answer: 0,
+        explanation: `Vụ Foodinho cho thấy những rủi ro giả định ở Đơn Nhanh (thiếu minh bạch, thiếu quyền giải trình) đã từng xảy ra trong thực tế.`
+      },
+      {
+        id: `q12`,
+        type: `mcq`,
+        tag: `10.A1.2 · Video mờ biển số`,
+        question: `Trong tình huống “Video mờ biển số” (AI ghép anh Hùng với “mức khớp: trung bình”), vì sao không nên áp dụng Phương án 1 (tự động khoá tài khoản ngay)?`,
+        options: [
+          `Vì đầu ra AI chưa chắc chắn không nên tự quyết định gây thiệt hại sinh kế khi chưa có người xem xét và chưa nghe giải trình`,
+          `Vì anh Hùng là tài xế mới vào nghề`,
+          `Vì hệ thống camera không bao giờ ghi hình được xe máy`,
+          `Vì công ty muốn tăng số lượng tài xế bị khoá`
+        ],
+        answer: 0,
+        explanation: `Với độ tin cậy mới ở mức trung bình, giao quyền quyết định gây thiệt hại cho AI dễ khoá oan và tước quyền được giải trình của người lao động.`
+      },
+      {
+        id: `q13`,
+        type: `mcq`,
+        tag: `10.A1.2 · Thẻ tiêu chí mồi`,
+        question: `Trên “Thẻ tiêu chí mồi” của Hoạt động 3, tiêu chí nào chưa thể dùng để kiểm tra cụ thể một phương án xử lí?`,
+        options: [
+          `(1) Nếu phản ánh đúng, học sinh và người đi đường được bảo vệ kịp thời`,
+          `(2) Không khoá ai khi hệ thống chỉ báo “mức khớp: trung bình” mà chưa có người xem lại`,
+          `(3) Người bị phản ánh được biết lí do và được trình bày ý kiến trước khi quyết định`,
+          `(4) Cách xử lí phải hợp lí`
+        ],
+        answer: 3,
+        explanation: `Tiêu chí “(4) Cách xử lí phải hợp lí” mang tính chung chung, không nêu tiêu chuẩn quan sát hay kiểm chứng cụ thể.`
+      },
+      {
+        id: `q14`,
+        type: `mcq`,
+        tag: `Tổng hợp 3 YCCĐ · Thẻ 5 ô`,
+        question: `Ở Ô 4 của Thẻ kiểm soát 5 ô (Hoạt động 4), học sinh cần viết câu giải thích theo chuỗi nhân quả liên hệ ít nhất mấy giá trị khác nhau?`,
+        options: [
+          `Không cần liên hệ giá trị nào`,
+          `Ít nhất 2 giá trị khác nhau trong 3 giá trị: An toàn, Công bằng, Quyền lợi con người`,
+          `Chỉ cần nêu doanh thu của công ty phát triển AI`,
+          `Ít nhất 5 thông số kĩ thuật phần cứng`
+        ],
+        answer: 1,
+        explanation: `Tiêu chí đạt YCCĐ 10.A1.2 ở Ô 4 yêu cầu chuỗi “Nếu bỏ việc kiểm soát … thì có thể … vì hệ thống không tự biết …” gắn ít nhất hai giá trị khác nhau.`
+      },
+      {
+        id: `q15`,
+        type: `mcq`,
+        tag: `An toàn dữ liệu & Trung thực`,
+        question: `Quy tắc an toàn dữ liệu và trung thực nào học sinh cần thực hiện xuyên suốt Bài 1?`,
+        options: [
+          `Chiếu công khai lịch sử xem video cá nhân của mình cho cả lớp xem`,
+          `Thu thập và đăng tải hình ảnh biển số xe, khuôn mặt thật của bạn học để thử AI`,
+          `Không ghi thông tin cá nhân/tài khoản thật lên phiếu; bảo vệ dữ liệu định danh; khai báo trung thực ở Ô 5 về việc có dùng AI hay không`,
+          `Dùng AI làm toàn bộ thẻ kiểm soát trong giờ rồi tích vào ô “Không dùng AI”`
+        ],
+        answer: 2,
+        explanation: `Bài học đặt rõ điểm kiểm soát dữ liệu cá nhân (không lộ tài khoản thật, bảo vệ dữ liệu định danh) và yêu cầu khai báo trung thực ở Ô 5.`
+      },
+
+      // 5 True / False Questions
+      {
+        id: `q16`,
+        type: `tf`,
+        tag: `Đúng / Sai · HĐ 1`,
+        question: `Nhận định sau Đúng hay Sai: “Video hiện trên trang chủ của các nền tảng đề xuất là do AI tự quyết định hoàn toàn, con người không còn vai trò gì.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 1,
+        explanation: `Sai. Nhận định sai ở cụm “hoàn toàn” và “không còn vai trò gì”. Con người vẫn tham gia ở cả ba vai: Sử dụng, Vận hành và Tuỳ chỉnh (tầng người dùng & tầng nhà vận hành).`
+      },
+      {
+        id: `q17`,
+        type: `tf`,
+        tag: `Đúng / Sai · HĐ 2.3`,
+        question: `Nhận định sau Đúng hay Sai: “Mỗi rủi ro của sản phẩm AI đều gắn với một tính năng cụ thể và luôn có chỗ để con người can thiệp ở vai Vận hành hoặc Tuỳ chỉnh.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explanation: `Đúng. Khi phân tích bản đồ rủi ro (Phiếu 10.1.4), từng rủi ro đều truy nguyên được về tính năng gây ra và gắn với điểm can thiệp cụ thể của con người.`
+      },
+      {
+        id: `q18`,
+        type: `tf`,
+        tag: `Đúng / Sai · Luật Trí tuệ nhân tạo`,
+        question: `Nhận định sau Đúng hay Sai: “Hệ thống AI có thể thay thế hoàn toàn thẩm quyền và trách nhiệm ra quyết định cuối cùng của con người trong mọi tình huống.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 1,
+        explanation: `Sai. Nguyên tắc cốt lõi của Luật Trí tuệ nhân tạo (và YCCĐ 10.A1.2) khẳng định AI phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người.`
+      },
+      {
+        id: `q19`,
+        type: `tf`,
+        tag: `Đúng / Sai · HĐ 3`,
+        question: `Nhận định sau Đúng hay Sai: “Việc tự động khoá tài khoản tài xế khi AI chỉ báo ‘mức khớp: trung bình’ mà không cho biết lí do và trình bày ý kiến là đe doạ Công bằng và Quyền lợi con người.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explanation: `Đúng. Tài xế bị tước quyền được giải thích, quyền trình bày ý kiến (Quyền lợi con người) và chịu rủi ro bị xử phạt oan từ kết quả chưa chắc chắn (Công bằng).`
+      },
+      {
+        id: `q20`,
+        type: `tf`,
+        tag: `Đúng / Sai · An toàn dữ liệu`,
+        question: `Nhận định sau Đúng hay Sai: “Video chứa biển số xe và khuôn mặt người đi đường là dữ liệu định danh cá nhân nên cần kiểm soát chặt chẽ việc thu thập, người được xem và thời gian lưu trữ.”`,
+        options: [`Đúng`, `Sai`],
+        answer: 0,
+        explanation: `Đúng. Hình ảnh khuôn mặt và biển số xe có thể giúp nhận diện một cá nhân cụ thể, thuộc nhóm dữ liệu cá nhân/định danh cần được bảo vệ theo quy định.`
+      }
+    ];
+
+    /* =========================================================================
+       APP STATE
+       ========================================================================= */
+    let appState = {
+      selectedActivity: 0,
+      pollChoice: ``,
+      pollReason: ``,
+      sorterSelections: {},
+      sorterChecked: false,
+      ytRemoved: false,
+      dropCard: `A`,
+      showFoodinho: false,
+      caseOption: `PA2`,
+      selectedCriteria: [`c2`, `c3`],
+      controlCard: {
+        product: ``,
+        roleUse: ``,
+        roleOp: ``,
+        roleCust: ``,
+        riskHuman: ``,
+        riskSociety: ``,
+        whyControl: ``,
+        aiDeclare: ``
+      },
+      quizAnswers: {},
+      quizRevealAll: false,
+      quizFilter: `all`
+    };
+
+    let persistTimeout = null;
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      clearTimeout(persistTimeout);
+      persistTimeout = setTimeout(async () => {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Safe fail in preview */
+        }
+      }, 150);
+    }
+
+    /* =========================================================================
+       THREE.JS 3D INTERACTIVE LESSON PROGRESSION SCENE
+       ========================================================================= */
+    let threeScene = null;
+    let threeCamera = null;
+    let threeRenderer = null;
+    let threeNodeGroups = [];
+    let threeLabelEls = [];
+    let threeAnimId = null;
+    let autoOrbit = true;
+    let camSpherical = { theta: 0.35, phi: 1.15, radius: 13.5 };
+    let targetSpherical = { theta: 0.35, phi: 1.15, radius: 13.5 };
+    let camTargetLook = null;
+    let targetLookDest = null;
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0 };
+    let dragMoved = false;
+
+    const NODE_POSITIONS = [
+      { x: -5.2, y: 1.3, z: 1.8 },   // HĐ 1 (Tiết 1)
+      { x: -3.1, y: 0.4, z: -1.4 },  // HĐ 2.1 (Tiết 1)
+      { x: -1.0, y: -0.6, z: 1.5 },  // HĐ 2.2 (Tiết 1)
+      { x: 1.2,  y: -0.4, z: -1.5 }, // HĐ 2.3 (Tiết 2)
+      { x: 3.3,  y: 0.7, z: 1.4 },   // HĐ 3 (Tiết 2)
+      { x: 5.3,  y: 1.5, z: -1.2 }   // HĐ 4 (Tiết 2)
+    ];
+
+    function getCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function initThreeScene() {
+      const container = document.getElementById(`three-canvas-container`);
+      const labelsLayer = document.getElementById(`three-labels-layer`);
+      const fallbackDeck = document.getElementById(`fallback-3d-deck`);
+      if (!container || !labelsLayer) return;
+
+      if (typeof THREE === `undefined`) {
+        activateFallbackDeck(container, fallbackDeck);
+        return;
+      }
+
+      try {
+        const width = container.clientWidth || 640;
+        const height = container.clientHeight || 420;
+
+        threeScene = new THREE.Scene();
+        threeCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camTargetLook = new THREE.Vector3(0, 0.3, 0);
+        targetLookDest = new THREE.Vector3(0, 0.3, 0);
+
+        threeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        threeRenderer.setSize(width, height);
+        container.insertBefore(threeRenderer.domElement, labelsLayer);
+
+        // Colors read dynamically from :root tokens
+        const colCyan = new THREE.Color(getCssToken(`--primary`, `#63c7d6`));
+        const colSage = new THREE.Color(getCssToken(`--tertiary`, `#87d69b`));
+        const colAmber = new THREE.Color(getCssToken(`--data-3`, `#e8b954`));
+        const colCoral = new THREE.Color(getCssToken(`--data-4`, `#f08c70`));
+        const colOutline = new THREE.Color(getCssToken(`--outline`, `#38515c`));
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+        threeScene.add(ambient);
+        const dirLight1 = new THREE.DirectionalLight(colCyan, 1.3);
+        dirLight1.position.set(6, 10, 8);
+        threeScene.add(dirLight1);
+        const dirLight2 = new THREE.DirectionalLight(colSage, 1.0);
+        dirLight2.position.set(-8, -4, 6);
+        threeScene.add(dirLight2);
+
+        // Subtle spatial reference grid
+        const gridHelper = new THREE.GridHelper(16, 16, colOutline, colOutline);
+        gridHelper.position.y = -2.2;
+        gridHelper.material.opacity = 0.25;
+        gridHelper.material.transparent = true;
+        threeScene.add(gridHelper);
+
+        // Connecting spline curve across all 6 nodes
+        const curvePoints = NODE_POSITIONS.map(p => new THREE.Vector3(p.x, p.y, p.z));
+        const spline = new THREE.CatmullRomCurve3(curvePoints);
+
+        const tubeGeo = new THREE.TubeGeometry(spline, 96, 0.055, 12, false);
+        const tubeMat = new THREE.MeshStandardMaterial({
+          color: colCyan,
+          emissive: colCyan,
+          emissiveIntensity: 0.35,
+          roughness: 0.3,
+          metalness: 0.2
+        });
+        const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+        threeScene.add(tubeMesh);
+
+        // Ambient star particles
+        const starCount = 120;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 20;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+        }
+        starGeo.setAttribute(`position`, new THREE.BufferAttribute(starPos, 3));
+        const starMat = new THREE.PointsMaterial({
+          color: colCyan,
+          size: 0.06,
+          transparent: true,
+          opacity: 0.5
+        });
+        threeScene.add(new THREE.Points(starGeo, starMat));
+
+        // Create 6 interactive 3D activity nodes + 3 orbiting role micro-spheres
+        labelsLayer.innerHTML = ``;
+        threeNodeGroups = [];
+        threeLabelEls = [];
+
+        NODE_POSITIONS.forEach((pos, idx) => {
+          const isTiet2 = idx >= 3;
+          const nodeColor = isTiet2 ? colSage : colCyan;
+          const group = new THREE.Group();
+          group.position.set(pos.x, pos.y, pos.z);
+          group.userData = { index: idx };
+
+          const coreGeo = isTiet2
+            ? new THREE.OctahedronGeometry(0.46, 0)
+            : new THREE.IcosahedronGeometry(0.44, 0);
+          const coreMat = new THREE.MeshStandardMaterial({
+            color: nodeColor,
+            emissive: nodeColor,
+            emissiveIntensity: 0.45,
+            roughness: 0.25,
+            metalness: 0.35
+          });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+          coreMesh.userData = { index: idx };
+          group.add(coreMesh);
+
+          // Control ring representing human oversight
+          const ringGeo = new THREE.TorusGeometry(0.72, 0.025, 10, 48);
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: nodeColor,
+            transparent: true,
+            opacity: 0.55
+          });
+          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+          ringMesh.rotation.x = Math.PI / 2.6;
+          group.add(ringMesh);
+
+          // 3 tiny satellites: Sử dụng, Vận hành, Tuỳ chỉnh
+          const satColors = [colCyan, colSage, colAmber];
+          const sats = [];
+          satColors.forEach((sc, sIdx) => {
+            const sGeo = new THREE.SphereGeometry(0.085, 12, 12);
+            const sMat = new THREE.MeshBasicMaterial({ color: sIdx === 2 ? colCoral : sc });
+            const sMesh = new THREE.Mesh(sGeo, sMat);
+            group.add(sMesh);
+            sats.push(sMesh);
+          });
+
+          group.userData.core = coreMesh;
+          group.userData.ring = ringMesh;
+          group.userData.sats = sats;
+          threeScene.add(group);
+          threeNodeGroups.push(group);
+
+          // Floating DOM button synchronized via 3D->2D projection
+          const lbl = document.createElement(`button`);
+          lbl.type = `button`;
+          lbl.className = `node-float-label` + (isTiet2 ? ` is-tiet2` : ``);
+          lbl.textContent = `${LESSON_ACTIVITIES[idx].code} · ${LESSON_ACTIVITIES[idx].duration}`;
+          lbl.setAttribute(`aria-label`, `Chọn ${LESSON_ACTIVITIES[idx].code}: ${LESSON_ACTIVITIES[idx].title}`);
+          lbl.onclick = function() {
+            selectActivity(idx);
+          };
+          labelsLayer.appendChild(lbl);
+          threeLabelEls.push(lbl);
+        });
+
+        // Pointer drag orbit + click raycasting
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        container.addEventListener(`pointerdown`, function(e) {
+          isDragging = true;
+          dragMoved = false;
+          dragStart = { x: e.clientX, y: e.clientY };
+          if (container.setPointerCapture) {
+            try { container.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+        });
+
+        container.addEventListener(`pointermove`, function(e) {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStart.x;
+          const dy = e.clientY - dragStart.y;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+          dragStart = { x: e.clientX, y: e.clientY };
+          targetSpherical.theta -= dx * 0.008;
+          targetSpherical.phi = Math.max(0.45, Math.min(2.15, targetSpherical.phi - dy * 0.007));
+        });
+
+        container.addEventListener(`pointerup`, function(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          if (!dragMoved) {
+            const rect = threeRenderer.domElement.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, threeCamera);
+            const targets = threeNodeGroups.map(g => g.userData.core);
+            const hits = raycaster.intersectObjects(targets, false);
+            if (hits.length > 0) {
+              const hitIdx = hits[0].object.userData.index;
+              if (typeof hitIdx === `number`) selectActivity(hitIdx);
+            }
+          }
+        });
+
+        container.addEventListener(`wheel`, function(e) {
+          e.preventDefault();
+          targetSpherical.radius = Math.max(7.5, Math.min(20, targetSpherical.radius + e.deltaY * 0.01));
+        }, { passive: false });
+
+        window.addEventListener(`resize`, handleThreeResize);
+
+        let clock = 0;
+        function animateThree() {
+          threeAnimId = requestAnimationFrame(animateThree);
+          clock += 0.016;
+
+          if (autoOrbit && !isDragging) {
+            targetSpherical.theta += 0.0022;
+          }
+
+          camSpherical.theta += (targetSpherical.theta - camSpherical.theta) * 0.08;
+          camSpherical.phi += (targetSpherical.phi - camSpherical.phi) * 0.08;
+          camSpherical.radius += (targetSpherical.radius - camSpherical.radius) * 0.08;
+          camTargetLook.lerp(targetLookDest, 0.08);
+
+          const sinPhi = Math.sin(camSpherical.phi);
+          threeCamera.position.x = camTargetLook.x + camSpherical.radius * sinPhi * Math.sin(camSpherical.theta);
+          threeCamera.position.y = camTargetLook.y + camSpherical.radius * Math.cos(camSpherical.phi);
+          threeCamera.position.z = camTargetLook.z + camSpherical.radius * sinPhi * Math.cos(camSpherical.theta);
+          threeCamera.lookAt(camTargetLook);
+
+          // Animate nodes and update projected 2D labels
+          const w = container.clientWidth || 640;
+          const h = container.clientHeight || 420;
+          threeNodeGroups.forEach((grp, idx) => {
+            const isSel = idx === appState.selectedActivity;
+            const targetScale = isSel ? 1.38 : 0.95;
+            grp.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+            grp.userData.core.rotation.y += isSel ? 0.025 : 0.008;
+            grp.userData.ring.rotation.z += 0.012;
+            grp.userData.core.material.emissiveIntensity = isSel ? 0.85 : 0.35;
+
+            grp.userData.sats.forEach((sat, sIdx) => {
+              const ang = clock * 1.4 + sIdx * ((Math.PI * 2) / 3) + idx;
+              sat.position.set(Math.cos(ang) * 0.72, Math.sin(ang * 0.7) * 0.18, Math.sin(ang) * 0.72);
+            });
+
+            // Project 3D position to 2D label coordinates
+            const proj = new THREE.Vector3(
+              grp.position.x,
+              grp.position.y + (isSel ? 0.85 : 0.65),
+              grp.position.z
+            );
+            proj.project(threeCamera);
+            const lbl = threeLabelEls[idx];
+            if (lbl) {
+              if (proj.z > 1) {
+                lbl.style.display = `none`;
+              } else {
+                lbl.style.display = `block`;
+                lbl.style.left = `${(proj.x * 0.5 + 0.5) * w}px`;
+                lbl.style.top = `${(-proj.y * 0.5 + 0.5) * h}px`;
+                lbl.classList.toggle(`is-selected`, isSel);
+              }
+            }
+          });
+
+          threeRenderer.render(threeScene, threeCamera);
+        }
+
+        if (threeAnimId) cancelAnimationFrame(threeAnimId);
+        animateThree();
+      } catch (err) {
+        activateFallbackDeck(container, fallbackDeck);
+      }
+    }
+
+    function handleThreeResize() {
+      const container = document.getElementById(`three-canvas-container`);
+      if (!container || !threeRenderer || !threeCamera) return;
+      const w = container.clientWidth || 640;
+      const h = container.clientHeight || 400;
+      threeCamera.aspect = w / h;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(w, h);
+    }
+
+    function activateFallbackDeck(container, fallbackDeck) {
+      if (container) container.style.display = `none`;
+      if (!fallbackDeck) return;
+      fallbackDeck.classList.add(`visible`);
+      fallbackDeck.innerHTML = LESSON_ACTIVITIES.map((act, idx) => `
+        <button type="button" class="fallback-card" style="text-align: left; cursor: pointer;" onclick="selectActivity(${idx})">
+          <div class="hero-meta-row">
+            <span class="chip ${idx < 3 ? `chip-cyan` : `chip-sage`}">${act.period} · ${act.code}</span>
+            <span class="data-label">${act.duration}</span>
+          </div>
+          <strong style="display: block; margin-top: var(--space-xs); color: var(--on-surface);">${act.title}</strong>
+        </button>
+      `).join(``);
+    }
+
+    function setCameraPreset(preset) {
+      if (!targetLookDest) return;
+      if (preset === `overview`) {
+        targetLookDest.set(0, 0.3, 0);
+        targetSpherical = { theta: 0.3, phi: 1.15, radius: 13.5 };
+      } else if (preset === `tiet1`) {
+        targetLookDest.set(-3.1, 0.4, 0.6);
+        targetSpherical = { theta: 0.45, phi: 1.12, radius: 8.8 };
+        selectActivity(0);
+      } else if (preset === `tiet2`) {
+        targetLookDest.set(3.2, 0.6, -0.4);
+        targetSpherical = { theta: -0.45, phi: 1.12, radius: 8.8 };
+        selectActivity(3);
+      }
+    }
+
+    function toggleAutoOrbit() {
+      autoOrbit = !autoOrbit;
+      const btn = document.getElementById(`btn-auto-orbit`);
+      if (btn) btn.textContent = autoOrbit ? `Xoay nhẹ: Bật` : `Xoay nhẹ: Tắt`;
+    }
+
+    function selectActivity(idx) {
+      if (idx < 0 || idx >= LESSON_ACTIVITIES.length) return;
+      appState.selectedActivity = idx;
+
+      if (targetLookDest && NODE_POSITIONS[idx]) {
+        const p = NODE_POSITIONS[idx];
+        targetLookDest.set(p.x * 0.45, p.y * 0.5, p.z * 0.45);
+      }
+
+      renderActivityInspector();
+      saveState();
+    }
+
+    function stepActivity(delta) {
+      const next = (appState.selectedActivity + delta + LESSON_ACTIVITIES.length) % LESSON_ACTIVITIES.length;
+      selectActivity(next);
+    }
+
+    function renderActivityInspector() {
+      const idx = appState.selectedActivity;
+      const act = LESSON_ACTIVITIES[idx];
+      const container = document.getElementById(`inspector-content`);
+      if (!container || !act) return;
+
+      const pills = document.querySelectorAll(`.step-pill`);
+      pills.forEach((pill, pIdx) => {
+        pill.classList.remove(`active-t1`, `active-t2`);
+        if (pIdx === idx) {
+          pill.classList.add(idx < 3 ? `active-t1` : `active-t2`);
+        }
+      });
+
+      const isT2 = idx >= 3;
+      container.innerHTML = `
+        <div class="hero-meta-row">
+          <span class="chip ${isT2 ? `chip-sage` : `chip-cyan`}">${act.period} · ${act.code} (${act.duration})</span>
+          <span class="chip chip-amber">${act.yccd}</span>
+        </div>
+        <h3>${act.title}</h3>
+        <p class="muted" style="font-size: 0.9375rem;">${act.focus}</p>
+        <div class="well" style="display: grid; gap: var(--space-xs);">
+          <span class="data-label">Tổ chức thực hiện</span>
+          <ul class="inspector-list">
+            ${act.steps.map(s => `<li style="font-size: 0.9rem;">${s}</li>`).join(``)}
+          </ul>
+        </div>
+        <div class="well" style="display: grid; gap: var(--space-xs);">
+          <span class="data-label">Sản phẩm &amp; Trọng tâm</span>
+          <p style="font-size: 0.9rem;">${act.product}</p>
+          <span class="data-label" style="margin-top: var(--space-xs); color: var(--data-3);">Điểm kiểm soát AI &amp; An toàn dữ liệu</span>
+          <p class="muted" style="font-size: 0.875rem;">${act.safety}</p>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       TIẾT 1 LABS: HĐ 1 POLL, HĐ 2.1 ROLE SORTER + YT SIM, HĐ 2.2 DROP CARDS
+       ========================================================================= */
+    function setPollChoice(choice) {
+      appState.pollChoice = choice;
+      renderPoll();
+      saveState();
+    }
+
+    function savePollReason(val) {
+      appState.pollReason = val;
+      saveState();
+    }
+
+    function renderPoll() {
+      const btnAgree = document.getElementById(`poll-btn-agree`);
+      const btnDisagree = document.getElementById(`poll-btn-disagree`);
+      const btnUnsure = document.getElementById(`poll-btn-unsure`);
+      const reasonInput = document.getElementById(`poll-reason`);
+      const fb = document.getElementById(`poll-feedback`);
+
+      if (reasonInput && reasonInput.value !== appState.pollReason) {
+        reasonInput.value = appState.pollReason;
+      }
+
+      [
+        { el: btnAgree, key: `agree` },
+        { el: btnDisagree, key: `disagree` },
+        { el: btnUnsure, key: `unsure` }
+      ].forEach(item => {
+        if (!item.el) return;
+        item.el.classList.toggle(`btn-active`, appState.pollChoice === item.key);
+      });
+
+      if (!fb) return;
+      if (!appState.pollChoice) {
+        fb.style.display = `none`;
+        return;
+      }
+
+      fb.style.display = `grid`;
+      fb.className = `feedback-box ` + (appState.pollChoice === `disagree` ? `good` : `warn`);
+      if (appState.pollChoice === `disagree`) {
+        fb.innerHTML = `<strong>Định hướng: Chính xác!</strong><span>Nhận định sai ở chữ <em>“hoàn toàn”</em> và <em>“không còn vai trò gì”</em>. Hệ thống luôn có bàn tay của người xem, người đánh giá và đội ngũ nền tảng.</span>`;
+      } else if (appState.pollChoice === `unsure`) {
+        fb.innerHTML = `<strong>Ghi nhận lựa chọn “Chưa chắc”:</strong><span>Hãy giữ câu hỏi lớn: <em>“Con người đang giữ những tay lái nào; buông tay lái nào thì ai chịu thiệt?”</em> để kiểm chứng qua HĐ 2.1 và 2.2.</span>`;
+      } else {
+        fb.innerHTML = `<strong>Góc nhìn ban đầu đã được ghi nhận:</strong><span>Ở HĐ 2.1 tiếp theo, nhóm em sẽ “săn bàn tay con người” trong hồ sơ YouTube để kiểm tra xem AI có thực sự tự quyết định <em>hoàn toàn</em> hay không.</span>`;
+      }
+    }
+
+    function setSorterValue(taskId, val) {
+      appState.sorterSelections[taskId] = val;
+      appState.sorterChecked = false;
+      renderRoleSorter();
+      saveState();
+    }
+
+    function checkRoleSorter() {
+      appState.sorterChecked = true;
+      renderRoleSorter();
+      saveState();
+    }
+
+    function resetRoleSorter(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Bấm lần nữa để đặt lại`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Làm lại`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Làm lại`;
+      }
+      appState.sorterSelections = {};
+      appState.sorterChecked = false;
+      renderRoleSorter();
+      saveState();
+    }
+
+    function renderRoleSorter() {
+      const list = document.getElementById(`role-sorter-list`);
+      const fb = document.getElementById(`sorter-feedback`);
+      if (!list) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      list.innerHTML = ROLE_SORTER_ITEMS.map((item, idx) => {
+        const sel = appState.sorterSelections[item.id] || ``;
+        if (sel) answeredCount++;
+        const isCorrect = appState.sorterChecked && sel === item.correct;
+        const isWrong = appState.sorterChecked && sel !== item.correct;
+        if (isCorrect) correctCount++;
+
+        const statusClass = isCorrect ? `is-correct` : (isWrong ? `is-wrong` : ``);
+        const selId = `sorter-sel-${item.id}`;
+        return `
+          <div class="sorter-row ${statusClass}">
+            <div>
+              <span class="data-label">Việc ${idx + 1}</span>
+              <p style="font-size: 0.9375rem;">${item.text}</p>
+              ${appState.sorterChecked ? `<p class="muted" style="font-size: 0.85rem; margin-top: var(--space-xs);"><strong>Đáp án (${item.correct}):</strong> ${item.explain}</p>` : ``}
+            </div>
+            <div class="field-group" style="min-width: 155px;">
+              <label class="field-label" for="${selId}">Chọn vai trò</label>
+              <select class="select-control" id="${selId}" onchange="setSorterValue('${item.id}', this.value)">
+                <option value="">-- Chọn vai --</option>
+                <option value="Sử dụng" ${sel === `Sử dụng` ? `selected` : ``}>Sử dụng</option>
+                <option value="Vận hành" ${sel === `Vận hành` ? `selected` : ``}>Vận hành</option>
+                <option value="Tuỳ chỉnh" ${sel === `Tuỳ chỉnh` ? `selected` : ``}>Tuỳ chỉnh</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      if (!fb) return;
+      if (!appState.sorterChecked) {
+        fb.style.display = `none`;
+      } else {
+        fb.style.display = `grid`;
+        fb.className = `feedback-box ` + (correctCount >= 5 ? `good` : `warn`);
+        fb.innerHTML = `<strong>Kết quả phân vai: ${correctCount} / ${ROLE_SORTER_ITEMS.length} việc chính xác</strong><span>(Mục tiêu nhóm HĐ 2.1: xếp đúng ít nhất 5/6 việc in sẵn. Đã chọn ${answeredCount}/6 việc.)</span>`;
+      }
+    }
+
+    function triggerYtSim() {
+      appState.ytRemoved = true;
+      renderYtSim();
+      saveState();
+    }
+
+    function resetYtSim() {
+      appState.ytRemoved = false;
+      renderYtSim();
+      saveState();
+    }
+
+    function renderYtSim() {
+      const grid = document.getElementById(`yt-sim-grid`);
+      const status = document.getElementById(`yt-sim-status`);
+      const btn = document.getElementById(`yt-action-btn`);
+      if (!grid || !status) return;
+
+      const baseVideos = [
+        { title: `Thử thách ăn cay cấp độ cao #1`, spicy: true },
+        { title: `Bí quyết ôn tập Toán lớp 10`, spicy: false },
+        { title: `Thử thách ăn cay cấp độ cao #2`, spicy: true },
+        { title: `Khoa học về đại dương sâu`, spicy: false },
+        { title: `Hướng dẫn nấu ăn nhanh buổi sáng`, spicy: false },
+        { title: `Thử thách ăn cay cấp độ cao #3`, spicy: true },
+        { title: `Lịch sử phát minh bóng đèn`, spicy: false },
+        { title: `Kĩ năng ghi chép hiệu quả`, spicy: false }
+      ];
+
+      const visible = appState.ytRemoved ? baseVideos.filter((_, i) => i !== 0) : baseVideos;
+      if (btn) btn.disabled = appState.ytRemoved;
+
+      status.textContent = appState.ytRemoved
+        ? `Sau khi bấm “Không quan tâm” & xoá nhật kí: Còn ${visible.length} video (còn 2 video ăn cay). Ai vừa tuỳ chỉnh? Người xem. Ai quyết định phần còn lại? Hệ thống & đội ngũ nền tảng.`
+        : `Trước thao tác: 8 video gợi ý (trong đó có 3 video “thử thách ăn cay cấp độ cao”).`;
+
+      grid.innerHTML = visible.map(v => `
+        <div class="yt-item ${v.spicy ? `is-spicy` : ``}">
+          <span class="chip ${v.spicy ? `chip-coral` : `chip-cyan`}" style="width: fit-content;">${v.spicy ? `Chủ đề ăn cay` : `Chủ đề khác`}</span>
+          <strong style="font-size: 0.875rem;">${v.title}</strong>
+        </div>
+      `).join(``);
+    }
+
+    function selectDropCard(key) {
+      appState.dropCard = key;
+      renderDropCard();
+      saveState();
+    }
+
+    function renderDropCard() {
+      [`A`, `B`, `C`, `D`].forEach(k => {
+        const tab = document.getElementById(`card-tab-${k}`);
+        if (tab) tab.classList.toggle(`btn-active`, appState.dropCard === k);
+      });
+
+      const view = document.getElementById(`drop-card-view`);
+      const data = DROP_CARDS[appState.dropCard] || DROP_CARDS.A;
+      if (!view) return;
+
+      view.innerHTML = `
+        <h4 style="color: var(--primary); margin-bottom: var(--space-sm);">${data.title}</h4>
+        <div class="card-grid" style="gap: var(--space-md);">
+          <div class="well" style="border-color: color-mix(in srgb, var(--data-4) 40%, transparent);">
+            <span class="data-label" style="color: var(--data-4);">Giá trị: An toàn</span>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">${data.safety}</p>
+          </div>
+          <div class="well" style="border-color: color-mix(in srgb, var(--data-3) 40%, transparent);">
+            <span class="data-label" style="color: var(--data-3);">Giá trị: Công bằng</span>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">${data.fairness}</p>
+          </div>
+          <div class="well" style="border-color: color-mix(in srgb, var(--primary) 40%, transparent);">
+            <span class="data-label" style="color: var(--primary);">Giá trị: Quyền lợi con người</span>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs);">${data.rights}</p>
+          </div>
+        </div>
+        <p class="muted" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+          <strong>Vì sao AI không tự làm thay được?</strong> ${data.why}
+        </p>
+      `;
+    }
+
+    /* =========================================================================
+       TIẾT 2 LABS: HĐ 2.3 FOODINHO, HĐ 3 CRITERIA, HĐ 4 CONTROL CARD
+       ========================================================================= */
+    function toggleFoodinho() {
+      appState.showFoodinho = !appState.showFoodinho;
+      renderRiskMap();
+      saveState();
+    }
+
+    function renderRiskMap() {
+      const tbody = document.getElementById(`risk-map-body`);
+      const note = document.getElementById(`foodinho-note`);
+      const btn = document.getElementById(`btn-foodinho-toggle`);
+      if (!tbody) return;
+
+      if (btn) {
+        btn.textContent = appState.showFoodinho
+          ? `Ẩn dẫn chứng vụ Foodinho (★)`
+          : `Hiện dẫn chứng vụ Foodinho (★)`;
+      }
+      if (note) {
+        note.style.display = appState.showFoodinho ? `grid` : `none`;
+      }
+
+      tbody.innerHTML = RISK_MAP_ROWS.map(r => {
+        const star = appState.showFoodinho && r.foodinho
+          ? `<span class="chip chip-amber" style="margin-bottom: var(--space-xs);">★ Đã xảy ra thật (Foodinho)</span><br>`
+          : ``;
+        return `
+          <tr>
+            <td><strong>${r.feature}</strong></td>
+            <td>${star}${r.risk}<br><span class="data-label">Đối tượng: ${r.scope}</span></td>
+            <td style="color: var(--tertiary);">${r.intervention}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectCaseOption(opt) {
+      appState.caseOption = opt;
+      renderCaseArena();
+      saveState();
+    }
+
+    function toggleCriterion(cId) {
+      const idx = appState.selectedCriteria.indexOf(cId);
+      if (idx >= 0) {
+        appState.selectedCriteria.splice(idx, 1);
+      } else {
+        appState.selectedCriteria.push(cId);
+      }
+      renderCaseArena();
+      saveState();
+    }
+
+    function renderCaseArena() {
+      const b1 = document.getElementById(`opt-pa1`);
+      const b2 = document.getElementById(`opt-pa2`);
+      const analysis = document.getElementById(`case-option-analysis`);
+      const cList = document.getElementById(`criteria-list`);
+      const cFb = document.getElementById(`criteria-feedback`);
+
+      if (b1) b1.classList.toggle(`btn-active`, appState.caseOption === `PA1`);
+      if (b2) b2.classList.toggle(`btn-active`, appState.caseOption === `PA2`);
+
+      if (analysis) {
+        analysis.innerHTML = appState.caseOption === `PA1`
+          ? `<strong style="color: var(--data-4);">Phân tích Phương án 1 (Tự khoá ngay):</strong><p style="font-size: 0.9375rem; margin-top: var(--space-xs);">Bảo vệ nhanh việc răn đe trước cổng trường, nhưng đẩy toàn bộ rủi ro khoá oan về phía anh Hùng khi AI chỉ mới đạt <em>“mức khớp: trung bình”</em>. Hùng mất quyền biết lí do và trình bày trước khi bị thiệt hại.</p>`
+          : `<strong style="color: var(--tertiary);">Phân tích Phương án 2 (Người xem xét trong 24h):</strong><p style="font-size: 0.9375rem; margin-top: var(--space-xs);">Cân bằng tốt hơn: chưa vội gây thiệt hại sinh kế khi đầu ra AI chưa chắc chắn; nhân viên đối chiếu lộ trình và nghe tài xế giải trình trong 24 giờ trước khi ra quyết định cuối.</p>`;
+      }
+
+      if (cList) {
+        cList.innerHTML = CRITERIA_ITEMS.map(item => {
+          const checked = appState.selectedCriteria.includes(item.id);
+          return `
+            <button type="button" class="opt-btn ${checked ? `selected` : ``}" onclick="toggleCriterion('${item.id}')">
+              <span class="opt-key">${checked ? `[✓]` : `[ ]`}</span>
+              <span>${item.text}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (cFb) {
+        if (appState.selectedCriteria.length === 0) {
+          cFb.style.display = `none`;
+        } else {
+          cFb.style.display = `grid`;
+          const hasUntestable = appState.selectedCriteria.includes(`c4`);
+          cFb.className = `feedback-box ` + (hasUntestable ? `warn` : `good`);
+          const notes = CRITERIA_ITEMS
+            .filter(i => appState.selectedCriteria.includes(i.id))
+            .map(i => `<div>• ${i.note}</div>`)
+            .join(``);
+          cFb.innerHTML = `<strong>Soi tiêu chí đã chọn trên Phương án 1:</strong>${notes}`;
+        }
+      }
+    }
+
+    /* HĐ 4: Control Card */
+    function saveControlCardField(field, val) {
+      appState.controlCard[field] = val;
+      renderControlCardStatus();
+      saveState();
+    }
+
+    function loadSampleControlCard(preset) {
+      if (preset === `youtube`) {
+        appState.controlCard = {
+          product: `Hệ thống đề xuất video trực tuyến`,
+          roleUse: `Học sinh bấm tìm kiếm và xem video bài giảng (Người dùng)`,
+          roleOp: `Chuyên gia đánh giá chất lượng thông tin và đội ngũ nền tảng gỡ video độc hại`,
+          roleCust: `Người dùng bấm “Không quan tâm”; kĩ sư nền tảng điều chỉnh trọng số mục tiêu gợi ý`,
+          riskHuman: `Học sinh có thể bị cuốn vào video sai lệch kiến thức sức khoẻ do tính năng tự động phát liên tiếp, ảnh hưởng tới sức khoẻ và thời gian học (Can thiệp: bấm Không quan tâm hoặc bật giới hạn thời gian).`,
+          riskSociety: `Tin giả và nội dung giật gân có thể lan rộng tới hàng triệu người xem do thuật toán ưu tiên lượt bấm, làm suy giảm niềm tin thông tin chung (Can thiệp: đội ngũ vận hành đặt tiêu chí giảm đề xuất tin sai).`,
+          whyControl: `Con người cần kiểm soát hệ thống đề xuất video. Nếu bỏ việc đánh giá chất lượng của chuyên gia thì có thể video sai lệch sức khoẻ lan truyền rộng (giá trị: An toàn), cũng có thể các kênh giáo dục uy tín nhưng ít giật gân bị ít gợi ý hơn (giá trị: Công bằng), vì hệ thống không tự biết đâu là thông tin đúng hay có hại khi thiếu tiêu chí do con người đặt.`,
+          aiDeclare: `Không sử dụng công cụ AI (làm độc lập trên lớp)`
+        };
+      } else {
+        appState.controlCard = {
+          product: `Ứng dụng học ngoại ngữ có trợ lí phát âm AI`,
+          roleUse: `Học sinh đọc mẫu câu để ứng dụng chấm phát âm`,
+          roleOp: `Nhóm chuyên gia ngôn ngữ kiểm định dữ liệu giọng nói vùng miền và xử lí lỗi chấm sai`,
+          roleCust: `Học sinh chọn trình độ ôn tập cá nhân; nhà phát triển cập nhật bộ dữ liệu giọng đa dạng`,
+          riskHuman: `Học sinh có giọng địa phương ít phổ biến có thể bị AI chấm điểm thấp oan do tính năng nhận diện giọng chuẩn hẹp, gây nản lòng (Can thiệp: cho phép phản hồi lỗi nhận diện và giáo viên đánh giá lại).`,
+          riskSociety: `Nếu nhiều trường dùng ứng dụng chưa kiểm định để xếp loại năng lực, sự thiên lệch dữ liệu có thể gây bất bình đẳng cơ hội cho cả một vùng học sinh (Can thiệp: kiểm thử đa dạng vùng miền trước khi áp dụng rộng).`,
+          whyControl: `Con người cần kiểm soát ứng dụng chấm phát âm AI. Nếu bỏ việc kiểm tra dữ liệu đa dạng thì có thể một nhóm học sinh bị đánh giá bất công (giá trị: Công bằng), cũng có thể dữ liệu giọng nói trẻ em bị lưu giữ thiếu kiểm soát (giá trị: Quyền lợi con người), vì hệ thống không tự biết hậu quả xã hội ngoài bộ dữ liệu huấn luyện.`,
+          aiDeclare: `Không sử dụng công cụ AI (làm độc lập trên lớp)`
+        };
+      }
+      syncControlCardInputs();
+      renderControlCardStatus();
+      saveState();
+    }
+
+    function clearControlCard(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Xác nhận xoá thẻ?`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Xoá thẻ`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Xoá thẻ`;
+      }
+      appState.controlCard = {
+        product: ``, roleUse: ``, roleOp: ``, roleCust: ``,
+        riskHuman: ``, riskSociety: ``, whyControl: ``, aiDeclare: ``
+      };
+      syncControlCardInputs();
+      renderControlCardStatus();
+      saveState();
+    }
+
+    function syncControlCardInputs() {
+      const map = {
+        'cc-product': appState.controlCard.product,
+        'cc-role-use': appState.controlCard.roleUse,
+        'cc-role-op': appState.controlCard.roleOp,
+        'cc-role-cust': appState.controlCard.roleCust,
+        'cc-risk-human': appState.controlCard.riskHuman,
+        'cc-risk-society': appState.controlCard.riskSociety,
+        'cc-why-control': appState.controlCard.whyControl,
+        'cc-ai-declare': appState.controlCard.aiDeclare
+      };
+      Object.keys(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = map[id] || ``;
+      });
+    }
+
+    function renderControlCardStatus() {
+      const box = document.getElementById(`cc-checklist-status`);
+      if (!box) return;
+      const c = appState.controlCard;
+      const hasRoles = Boolean(c.product.trim() && c.roleUse.trim() && c.roleOp.trim() && c.roleCust.trim());
+      const hasRisks = Boolean(c.riskHuman.trim() && c.riskSociety.trim());
+      const hasWhy = Boolean(c.whyControl.trim().length >= 25);
+      const hasDeclare = Boolean(c.aiDeclare);
+
+      const passed = [hasRoles, hasRisks, hasWhy, hasDeclare].filter(Boolean).length;
+      box.className = `feedback-box ` + (passed === 4 ? `good` : `warn`);
+      box.innerHTML = `
+        <strong>Bảng kiểm tra đồng đẳng Thẻ kiểm soát (${passed}/4 tiêu chí đạt):</strong>
+        <span style="font-size: 0.9rem;">
+          ${hasRoles ? `✓` : `○`} 10.A1.1: Có tên sản phẩm AI &amp; đủ 3 vai (Sử dụng, Vận hành, Tuỳ chỉnh)<br>
+          ${hasRisks ? `✓` : `○`} 10.A2.1: Có đủ rủi ro cho Con người và rủi ro cho Xã hội<br>
+          ${hasWhy ? `✓` : `○`} 10.A1.2: Có chuỗi giải thích nhân quả gắn với giá trị An toàn / Công bằng / Quyền lợi<br>
+          ${hasDeclare ? `✓` : `○`} An toàn &amp; Trung thực: Đã khai báo việc sử dụng AI ở Ô 5
+        </span>
+      `;
+    }
+
+    function exportControlCard() {
+      const c = appState.controlCard;
+      const txt = [
+        `THẺ KIỂM SOÁT 5 Ô - BÀI 1 GIÁO DỤC AI LỚP 10`,
+        `===========================================`,
+        `Ô 1. Tên sản phẩm AI: ${c.product || `(Chưa điền)`}`,
+        `Ô 2. Ba việc của con người:`,
+        `  - Sử dụng: ${c.roleUse || `(Chưa điền)`}`,
+        `  - Vận hành: ${c.roleOp || `(Chưa điền)`}`,
+        `  - Tuỳ chỉnh: ${c.roleCust || `(Chưa điền)`}`,
+        `Ô 3. Hai rủi ro:`,
+        `  - Cho con người: ${c.riskHuman || `(Chưa điền)`}`,
+        `  - Cho xã hội: ${c.riskSociety || `(Chưa điền)`}`,
+        `Ô 4. Vì sao con người cần kiểm soát: ${c.whyControl || `(Chưa điền)`}`,
+        `Ô 5. Khai báo sử dụng AI: ${c.aiDeclare || `(Chưa chọn)`}`,
+        `-------------------------------------------`,
+        `Trường THPT Mộ Đức - Nguyễn Thị Hồng Hoa`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `the-kiem-soat-bai1-lop10.txt`
+        });
+      }
+    }
+
+    /* =========================================================================
+       20 INTERACTIVE QUIZ QUESTIONS (15 MCQ + 5 TRUE/FALSE)
+       ========================================================================= */
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function setQuizFilter(filter) {
+      appState.quizFilter = filter;
+      renderQuiz();
+      saveState();
+    }
+
+    function revealAllQuizAnswers() {
+      appState.quizRevealAll = !appState.quizRevealAll;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetAllQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Bấm lại để xoá bài`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Làm lại 20 câu`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Làm lại 20 câu`;
+      }
+      appState.quizAnswers = {};
+      appState.quizRevealAll = false;
+      renderQuiz();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      [`all`, `mcq`, `tf`].forEach(f => {
+        const b = document.getElementById(`qfilter-${f}`);
+        if (b) b.classList.toggle(`btn-active`, appState.quizFilter === f);
+      });
+
+      let answered = 0;
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        const userAns = appState.quizAnswers[q.id];
+        if (typeof userAns === `number`) {
+          answered++;
+          if (userAns === q.answer) score++;
+        }
+      });
+
+      const progEl = document.getElementById(`quiz-progress-text`);
+      const scoreEl = document.getElementById(`quiz-score-text`);
+      const pctEl = document.getElementById(`quiz-pct-text`);
+      if (progEl) progEl.textContent = `${answered} / ${QUIZ_DATA.length} câu`;
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+      if (pctEl) pctEl.textContent = `${Math.round((score / QUIZ_DATA.length) * 100)}%`;
+
+      const filtered = QUIZ_DATA.filter(q => appState.quizFilter === `all` || q.type === appState.quizFilter);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      container.innerHTML = filtered.map(q => {
+        const qNum = QUIZ_DATA.indexOf(q) + 1;
+        const userAns = appState.quizAnswers[q.id];
+        const hasAnswered = typeof userAns === `number`;
+        const showFeedback = hasAnswered || appState.quizRevealAll;
+        const isCorrect = hasAnswered && userAns === q.answer;
+
+        let cardCls = `q-card`;
+        if (hasAnswered) cardCls += isCorrect ? ` q-right` : ` q-wrong`;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let optCls = `opt-btn`;
+          if (showFeedback) {
+            if (oIdx === q.answer) {
+              optCls += ` correct-reveal`;
+            } else if (hasAnswered && oIdx === userAns && userAns !== q.answer) {
+              optCls += ` wrong-reveal`;
+            }
+          } else if (hasAnswered && oIdx === userAns) {
+            optCls += ` selected`;
+          }
+
+          const keyLabel = q.type === `tf` ? (oIdx === 0 ? `Đ` : `S`) : letters[oIdx];
+          return `
+            <button type="button" class="${optCls}" onclick="selectQuizAnswer('${q.id}', ${oIdx})">
+              <span class="opt-key">${keyLabel}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const fbHtml = showFeedback
+          ? `
+            <div class="feedback-box ${isCorrect ? `good` : (hasAnswered ? `bad` : `warn`)}">
+              <strong>
+                ${isCorrect
+                  ? `Chính xác!`
+                  : (hasAnswered
+                    ? `Chưa chính xác — Đáp án đúng là: ${q.type === `tf` ? q.options[q.answer] : letters[q.answer]}`
+                    : `Đáp án đúng: ${q.type === `tf` ? q.options[q.answer] : letters[q.answer]}`)}
+              </strong>
+              <span style="font-size: 0.9375rem;">${q.explanation}</span>
+            </div>
+          `
+          : ``;
+
+        return `
+          <article class="${cardCls}" id="card-${q.id}">
+            <div class="hero-meta-row" style="justify-content: space-between;">
+              <span class="chip ${q.type === `tf` ? `chip-sage` : `chip-cyan`}">
+                Câu ${qNum} · ${q.type === `tf` ? `Đúng / Sai` : `Trắc nghiệm 4 lựa chọn`}
+              </span>
+              <span class="data-label">${q.tag}</span>
+            </div>
+            <h3 style="font-size: 1.0625rem; line-height: 1.45;">${q.question}</h3>
+            <div class="q-options">${optionsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       INITIALIZATION & STATE PERSISTENCE
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (saved.controlCard) {
+              appState.controlCard = Object.assign({}, appState.controlCard, saved.controlCard);
+            }
+          }
+        } catch (e) {
+          /* Keep defaults */
+        }
+      }
+
+      renderActivityInspector();
+      renderPoll();
+      renderRoleSorter();
+      renderYtSim();
+      renderDropCard();
+      renderRiskMap();
+      renderCaseArena();
+      syncControlCardInputs();
+      renderControlCardStatus();
+      renderQuiz();
+      initThreeScene();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
